@@ -1,28 +1,31 @@
 // 构建两个入口：
 //   app/assets/scene/index.html   —— 外链/相对音频的预览入口（需要同目录 audio/bgm.mp3）
-//   app/assets/scene/offline.html —— 单文件离线入口（字体、JS、BGM、手势模型/WASM 全部内联），纯 Web 部署与本地预览使用
+//   app/assets/scene/offline.html —— 单文件离线入口（字体、JS、BGM 全部内联；Web-only 不打包手势模型）
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
-import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
+import { build } from 'esbuild';
 
 // 以脚本自身位置定位仓库根目录：无论从仓库根还是 app/ 里调用都一致。
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const scene = path.join(root, 'app/assets/scene');
-const esbuild = path.join(root, 'node_modules/esbuild/bin/esbuild');
 
-execFileSync(process.execPath, [
-  esbuild,
-  path.join(scene, 'src/main.js'),
-  '--bundle',
-  '--format=iife',
-  '--target=es2020',
-  '--minify',
-  '--charset=utf8',
-  '--legal-comments=none',
-  `--outfile=${path.join(scene, 'js/app.js')}`,
-], { cwd: root, stdio: 'inherit' });
+// 使用 esbuild 的 JS API 而不是 `node node_modules/esbuild/bin/esbuild`：
+// 0.28.x 在部分平台/安装方式下该路径是原生二进制，不能再用 node 执行（GitHub Linux runner 会报 SyntaxError）。
+fs.mkdirSync(path.join(scene, 'js'), { recursive: true });
+await build({
+  absWorkingDir: root,
+  entryPoints: [path.join(scene, 'src/main.js')],
+  bundle: true,
+  format: 'iife',
+  target: 'es2020',
+  minify: true,
+  charset: 'utf8',
+  legalComments: 'none',
+  outfile: path.join(scene, 'js/app.js'),
+  logLevel: 'info',
+});
 
 const js = fs.readFileSync(path.join(scene, 'js/app.js'), 'utf8');
 const cssRaw = fs.readFileSync(path.join(scene, 'styles.css'), 'utf8');

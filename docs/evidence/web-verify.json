@@ -1,6 +1,6 @@
 {
-  "startedAt": "2026-12-26T08:22:28.032Z",
-  "baseUrl": "http://127.0.0.1:56514/",
+  "startedAt": "2026-12-26T08:29:49.731Z",
+  "baseUrl": "http://127.0.0.1:59584/",
   "static": {
     "index.html": {
       "status": 200,
@@ -60,11 +60,11 @@
           "items": {
             "#enterBtn": {
               "x": 206.8125,
-              "y": 239.640625,
+              "y": 239.67633056640625,
               "left": 206.8125,
               "right": 460.1875,
-              "top": 239.640625,
-              "bottom": 280.640625,
+              "top": 239.67633056640625,
+              "bottom": 280.67633056640625,
               "width": 253.375,
               "height": 41,
               "visible": true
@@ -328,7 +328,7 @@
         "starOn": "true",
         "starOff": "false",
         "fireworkToast": "✦ 点亮一片薄荷色烟花",
-        "sleigh": "雪橇 7.7s",
+        "sleigh": "雪橇 7.6s",
         "sleighPressed": null,
         "snowPressed": "true",
         "snowToast": "❄ 雪下大了，今夜是薄荷色暴风雪",
@@ -377,13 +377,13 @@
           "items": {
             "#enterBtn": {
               "x": 295.296875,
-              "y": 254.34375,
+              "y": 254.3467254638672,
               "left": 295.296875,
               "right": 548.671875,
-              "top": 254.34375,
-              "bottom": 295.34375,
+              "top": 254.3467254638672,
+              "bottom": 295.34674072265625,
               "width": 253.375,
-              "height": 41,
+              "height": 41.00001525878906,
               "visible": true
             },
             "#webMusicBtn": {
@@ -614,14 +614,14 @@
         "muted": false,
         "volume": 0.65,
         "loop": true,
-        "src": "http://127.0.0.1:56514/audio/bgm.mp3",
+        "src": "http://127.0.0.1:59584/audio/bgm.mp3",
         "cuePressed": "true",
         "cueText": "♪BGM 播放中",
         "cueClass": "playing",
         "playLog": [
           {
-            "t": 5083,
-            "src": "http://127.0.0.1:56514/audio/bgm.mp3",
+            "t": 3410.899999976158,
+            "src": "http://127.0.0.1:59584/audio/bgm.mp3",
             "muted": false,
             "volume": 0.65,
             "loop": true
@@ -668,7 +668,7 @@
         "starOn": "true",
         "starOff": "false",
         "fireworkToast": "✦ 点亮一片薄荷色烟花",
-        "sleigh": "雪橇 7.3s",
+        "sleigh": "雪橇 7.6s",
         "sleighPressed": null,
         "snowPressed": "true",
         "snowToast": "❄ 雪下大了，今夜是薄荷色暴风雪",
@@ -717,11 +717,11 @@
           "items": {
             "#enterBtn": {
               "x": 339.296875,
-              "y": 277.92303466796875,
+              "y": 277.921875,
               "left": 339.296875,
               "right": 592.671875,
-              "top": 277.92303466796875,
-              "bottom": 318.92303466796875,
+              "top": 277.921875,
+              "bottom": 318.921875,
               "width": 253.375,
               "height": 41,
               "visible": true
@@ -985,7 +985,7 @@
         "starOn": "true",
         "starOff": "false",
         "fireworkToast": "✦ 点亮一片薄荷色烟花",
-        "sleigh": "雪橇 7.8s",
+        "sleigh": "雪橇 7.6s",
         "sleighPressed": null,
         "snowPressed": "true",
         "snowToast": "❄ 雪下大了，今夜是薄荷色暴风雪",
@@ -1302,7 +1302,7 @@
         "starOn": "true",
         "starOff": "false",
         "fireworkToast": "✦ 点亮一片薄荷色烟花",
-        "sleigh": "雪橇 7.5s",
+        "sleigh": "雪橇 7.7s",
         "sleighPressed": null,
         "snowPressed": "true",
         "snowToast": "❄ 雪下大了，今夜是薄荷色暴风雪",
@@ -1352,6 +1352,6 @@
       "./icon-512.png"
     ]
   },
-  "finishedAt": "2026-12-26T08:24:45.577Z",
+  "finishedAt": "2026-12-26T08:32:08.598Z",
   "result": "pass"
 }
