@@ -85,9 +85,9 @@ npm run test:web
 npm run test:web:live
 ```
 
-`npm run test:web` 在本地 `127.0.0.1` 起临时静态服务，跑四个视口：iPhone SE 横屏、iPhone 12 横屏、iPhone 15 Pro Max 横屏、iPhone 12 竖持（内部旋转 90°）。每视口完整点击 8 项 Dock，并在树舞台读取倒计时 `title` 前后快照（间隔约 2.1 秒），断言剩余时间真实递减 1–4 秒、长/短文本与 `title` 一致。
+`npm run test:web` 在本地 `127.0.0.1` 起临时静态服务，跑四个视口：iPhone SE 横屏、iPhone 12 横屏、iPhone 15 Pro Max 横屏、iPhone 12 竖持（内部旋转 90°）。每视口完整点击 8 项 Dock，并在树舞台读取倒计时 `title` 前后快照（间隔约 2.1 秒），断言剩余时间真实递减 1–4 秒、长/短文本与 `title` 一致。844×390 主视口还会执行一次**运行中横竖切换**（844×390 → 390×844 → 844×390）：断言外层旋转 90°、iframe 逻辑视口始终 844×390、`iframe` 不重载（`window` 标记与 `src` 不变、无额外 `play()`、无新网络请求）、BGM 持续播放，相册面板与选中卡、星光、愿望、下雪状态保留，竖持后烟花与倒计时仍可用。截图见 `shots/web-rotate-*.png`。
 
-`npm run test:web:live` 访问上面的公网 HTTPS 地址：先校验 7 个线上文件与本地 `web/` 哈希完全一致，再在 iPhone 12 横屏 844×390 与竖持 390×844 跑完整交互 + BGM 播放 + 倒计时递减断言；报告写入 `docs/evidence/web-live-verify.json`。
+`npm run test:web:live` 访问上面的公网 HTTPS 地址：先校验 7 个线上文件与本地 `web/` 哈希完全一致，再在 iPhone 12 横屏 844×390 与竖持 390×844 跑完整交互 + BGM 播放 + 倒计时递减断言，并在线上主视口执行同一组运行中横竖切换断言（截图 `docs/evidence/web-live-rotate-*.png`）；报告写入 `docs/evidence/web-live-verify.json`。汇总报告见 [03-acceptance-report.md](03-acceptance-report.md)。
 
 ## 6. 发布更新
 

@@ -27,6 +27,7 @@
 - 素材 ② 抖音开场：星种爆闪 → 银河 → 树 → 水晶球/树顶特写 → 全景的节奏。
 - 素材 ③ 参考仓库：粒子/礼盒/彩球/配色/音量等可调项与 _星尘漂浮_ 模式。
 - 素材 ④ 抖音：雪橇、烟花、下雪与 3D 粒子观感。
+- 素材 ⑤ 源仓库：<https://github.com/kevinlvmercuria-bot/Christmas-tree/>（星夜圣诞树工作台，MIT，2026-12-25 提交 `79a3c0c`，39 个文件已全部下载通读）——祝福分层与「顺问冬安」收束、心形树顶/水晶球/礼盒/丝带、照片挂树、许愿、贺卡，以及「首屏静音、点击才播放 BGM」的交互约定；逐文件对照与取舍见 [docs/04-source-repo-reading.md](docs/04-source-repo-reading.md)。
 
 本项目的祝福分层、开场节奏、BGM、互动清单逐项对应参考要素；**并非对某一条视频做逐帧复刻**，也不是把旧站逐像素照搬。
 
@@ -64,10 +65,13 @@ CHROME_PATH="C:/Users/86187/AppData/Local/Google/Chrome/Application/chrome.exe" 
 
 `npm run test:web` 输出：
 
-- 浏览器截图：`shots/web-*.png`
+- 浏览器截图：`shots/web-*.png`（含运行中旋转往返的 `web-rotate-*.png`）
 - 结构化报告：`docs/evidence/web-verify.json`
+- 在 844×390 主视口额外执行一次运行中横竖切换（844×390 → 390×844 → 844×390）：断言外层舞台旋转 90°、iframe 逻辑视口始终 844×390、`iframe` 不重载（window 标记与 `src` 不变、无额外 `play()`、无新网络请求），BGM 持续播放，相册面板/选中卡、星光、愿望、下雪状态原样保留，竖持后烟花与倒计时仍可用。
 
-`npm run test:web:live` 输出 `docs/evidence/web-live-verify.json` 及线上小站截图；先验证线上 `index / app / main.jsbundle / manifest / icons / bgm` 的 SHA-256 与本地 `web/` 一致，再在横竖两个视口跑完 8 个 Dock 与倒计时真实递减断言。
+`npm run test:web:live` 输出 `docs/evidence/web-live-verify.json` 及线上小站截图；先验证线上 `index / app / main.jsbundle / manifest / icons / bgm` 的 SHA-256 与本地 `web/` 一致，再在横竖两个视口跑完 8 个 Dock 与倒计时真实递减断言，并在线上主视口执行同一组「运行中横竖切换、iframe 不重载」断言。
+
+完整结论、环境、逐项结果、证据索引见 **[docs/03-acceptance-report.md](docs/03-acceptance-report.md)**。
 
 ### 换图标
 
@@ -100,7 +104,7 @@ python tools/make-web-icons.py
 │  ├─ web-test.mjs / web-live-test.mjs
 │  ├─ make-icon.mjs / make-web-icons.py
 ├─ tests/                       # node:test 单测
-├─ docs/                        # 验收清单、HTTPS 部署说明、证据 JSON/截图
+├─ docs/                        # 验收报告、验收清单、HTTPS 部署说明、源仓库阅读记录、证据 JSON/截图
 ├─ brand/icon-source.png        # 新站生成的主屏图标源图
 ├─ .github/workflows/deploy-pages.yml
 └─ package.json
@@ -115,7 +119,7 @@ python tools/make-web-icons.py
 3. `npm run build:web`
 4. 使用 GitHub Pages 官方 Actions 上传 `./web` 并部署到 `https://zsf2196712353-ui.github.io/keke-xmas-web/`
 
-详细说明、HTTPS 行为与修改指南见 [docs/10-web-https.md](docs/10-web-https.md)；逐项验收表见 [docs/02-acceptance-checklist.md](docs/02-acceptance-checklist.md)。
+详细说明、HTTPS 行为与修改指南见 [docs/10-web-https.md](docs/10-web-https.md)；逐项验收表见 [docs/02-acceptance-checklist.md](docs/02-acceptance-checklist.md)；最终验收报告见 [docs/03-acceptance-report.md](docs/03-acceptance-report.md)；源仓库阅读记录见 [docs/04-source-repo-reading.md](docs/04-source-repo-reading.md)。
 
 ## Web-only 说明
 

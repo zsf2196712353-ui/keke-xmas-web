@@ -1,6 +1,6 @@
 # 可可老师的圣诞树 · 验收对照清单
 
-对照标准：旧版网页版全部功能 + 本次「美化」增量。旧版与参考素材的逐帧分析见旧项目 `docs/01-reference-analysis.md`；本清单只记录**本独立站点**的验收项与结果。
+对照标准：旧版网页版全部功能 + 本次「美化」增量。旧版与参考素材的逐帧分析见旧项目 `docs/01-reference-analysis.md`；本清单只记录**本独立站点**的验收项与结果。2026-12-26 晚的独立复验结论、环境、逐项结果与证据路径汇总在 [03-acceptance-report.md](03-acceptance-report.md)。
 
 ## 0. 身份与品牌隔离
 
@@ -9,10 +9,11 @@
 | 页面标题 / 品牌字 | `可可老师的圣诞树`，副标题 `FOR 可可老师 · 徐可` |
 | 祝福语对象 | `TO：亲爱的可可老师 · 徐可`；正文同时自然出现「可可老师」「徐可」 |
 | 相册占位卡 | 8 张；含「可可老师」「徐可」卡 |
-| 旧人物名 / 旧称呼 / 旧品牌 slug | 源码、offline、web 产物扫描均为 0（`tests/logic.test.mjs` 断言） |
+| 旧人物名 / 旧称呼 / 旧品牌 slug | 当前工作树与全部提交的文本快照扫描均 0 命中（`tests/logic.test.mjs` 负向断言改用 ASCII `\u` 转义书写）；提交作者/提交者统一为 `zsf2196712353-ui` |
 | 独立目录 | `C:\Users\86187\Desktop\圣诞树-可可老师` |
 | 独立 Git 仓库 | <https://github.com/zsf2196712353-ui/keke-xmas-web>（独立 `git init`，不继承旧仓库历史；交付分支 `main`） |
-| 旧站 / 旧仓库 / 旧 APK、IPA、压缩包 | 旧仓库仍在 `d192f1b` 且工作树干净；重新抓取旧站 `index / app / main.jsbundle / BGM / manifest / 2 个图标`，7 个文件字节数与 SHA-256 与 2026-12-15 基线**全部一致**，见 `docs/evidence/old-site-regression.json` |
+| 旧站 / 旧仓库 / 旧 APK、IPA、压缩包 | 旧仓库仍在 `d192f1b` 且工作树干净；重新抓取旧站 `index / app / main.jsbundle / BGM / manifest / 2 个图标`，7 个文件字节数与 SHA-256 与 2026-12-15 基线**全部一致**，见 `docs/evidence/old-site-regression.json`（2026-12-26 18:03 复验仍为 7/7 SAME） |
+| 源仓库 | <https://github.com/kevinlvmercuria-bot/Christmas-tree/> 提交 `79a3c0c` 的 39 个文件已全部下载通读，对照与取舍见 [04-source-repo-reading.md](04-source-repo-reading.md) |
 
 ## 1. 外观与粒子质感
 
@@ -67,6 +68,7 @@
 | iPhone 12/13 横屏 844×390 | 横屏逻辑视口 | PASS；8 项 Dock 全量点击通过 |
 | iPhone 15 Pro Max 横屏 932×430 | 横屏逻辑视口 | PASS |
 | iPhone 12 竖持 390×844 | 外层顺时针旋转 90°、逻辑视口 844×390 | PASS；8 项 Dock、BGM、贺卡全量通过 |
+| 运行中横竖切换（844×390 → 390×844 → 844×390） | 外层换角度，iframe 不重载、逻辑视口始终 844×390 | PASS（本地主视口 + 线上主视口）：`window` 标记与 `iframe src` 不变、无额外 `play()`、无新网络请求；BGM 持续播放；相册面板与选中卡、星光模式、愿望、下雪状态保留；竖持后烟花与倒计时仍可用 |
 | 桌面浏览器（≥ 1024×640） | 同一套横版舞台，16:9 画面更舒展 | 沿用旧版外层舞台，本次浏览器自动化重点覆盖 4 个手机视口 |
 
 具体数值、截图、资源哈希见 `docs/evidence/web-verify.json`（本地）与 `docs/evidence/web-live-verify.json`（线上）。
@@ -75,12 +77,13 @@
 
 | 项 | 验收方式 | 结果 |
 |---|---|---|
-| 单测 | `npm run build && npm test` | **14/14 通过**（文案 1 + 配置/画质/BGM/相册 4 + 美化 1 + offline 1 + 品牌隔离 1 + 手势 6） |
-| 本地浏览器验收 | `npm run test:web` | **4/4 视口 PASS**，每视口 8 项 Dock 全量点击 + 倒计时真实递减断言 |
-| 旧站回归 | 重新抓取旧站入口、app、js、BGM、图标并比对旧哈希 | **7/7 SAME**，记录在 `docs/evidence/old-site-regression.json` |
-| 线上部署 | GitHub Pages `workflow` 构建部署 | **成功**：Actions run `51922274117`、`51924441901`、`51925437274` 均完成（最新以 Actions 列表为准）；线上地址 <https://zsf2196712353-ui.github.io/keke-xmas-web/> |
-| 线上静态比对 | 新站 7 个线上文件与本地 `web/` 逐字节 SHA-256 | **7/7 一致**；`audio/bgm.mp3` 6874511 B，SHA-256 `9e9a5829…c86cca` |
-| 线上浏览器验收 | `npm run test:web:live`（真实公网 HTTPS） | **2/2 视口 PASS**：iPhone 12 横屏 844×390 + 竖持 390×844（旋转 90°）；8 项 Dock、开场/跳过、祝福双名、BGM 播放/暂停恢复、倒计时真实递减全通过；请求 external=0、failed=0、pageErrors=0。报告：`docs/evidence/web-live-verify.json`；截图：`docs/evidence/web-live-*.png` |
+| 单测 | `npm run build && npm test` | **14/14 通过**（文案 1 + 配置/画质/BGM/相册 4 + 美化 1 + offline 1 + 品牌隔离 1 + 手势 6）；2026-12-26 晚复验 14/14 |
+| 本地浏览器验收 | `npm run test:web` | **4/4 视口 PASS**：每视口 8 项 Dock 全量点击 + 倒计时真实递减 + 请求 external=0/failed=0/bad=0/consoleErrors=0；844×390 主视口额外通过运行中横竖切换往返断言。报告：`docs/evidence/web-verify.json`（2026-12-26T10:47:24Z → 10:49:15Z 复验）；旋转三张截图另存 `docs/evidence/web-rotate-*.png` |
+| 旧站回归 | 重新抓取旧站入口、app、js、BGM、图标并比对旧哈希 | **7/7 SAME**，记录在 `docs/evidence/old-site-regression.json`（2026-12-26 18:03 复验） |
+| 线上部署 | GitHub Pages `workflow` 构建部署 | **成功**：Actions run `51935734210`（历史清洗后首个部署）、`51937034312`（旋转断言提交）、文档提交后的最终部署均 success；线上地址 <https://zsf2196712353-ui.github.io/keke-xmas-web/> |
+| 验收报告 | 汇总环境、逐项结果、证据路径与边界 | [03-acceptance-report.md](03-acceptance-report.md)（结论：**通过**） |
+| 线上静态比对 | 新站 7 个线上文件与本地 `web/` 逐字节 SHA-256 | **7/7 一致**；`audio/bgm.mp3` 6874511 B，SHA-256 `9e9a5829…c86cca`（2026-12-26 18:50 复验） |
+| 线上浏览器验收 | `npm run test:web:live`（真实公网 HTTPS） | **2/2 视口 PASS + 主视口运行中旋转 PASS**：iPhone 12 横屏 844×390 + 竖持 390×844（旋转 90°）；8 项 Dock、开场/跳过、祝福双名、BGM 播放/暂停恢复、倒计时真实递减全通过；主视口 844×390 → 390×844 → 844×390 旋转后 iframe 不重载、BGM 不断、相册面板/选中卡/星光/愿望保留、无新请求；请求 external=0、failed=0、bad=0、pageErrors=0、consoleErrors=0。报告：`docs/evidence/web-live-verify.json`（2026-12-26T10:50:54Z → 10:55:53Z）；截图：`docs/evidence/web-live-*.png` |
 
 ## 6. 已知边界（不藏）
 

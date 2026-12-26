@@ -1,5 +1,5 @@
 {
-  "startedAt": "2026-12-26T10:03:01.374Z",
+  "startedAt": "2026-12-26T10:50:54.226Z",
   "liveBase": "https://zsf2196712353-ui.github.io/keke-xmas-web/",
   "static": {
     "index.html": {
@@ -55,8 +55,8 @@
   "browser": {
     "viewport": "844x390",
     "rotated": false,
-    "readyMs": 14753,
-    "buttonVisibleMs": 14753,
+    "readyMs": 4577,
+    "buttonVisibleMs": 4577,
     "initialPlayLog": 0,
     "gate": {
       "layout": {
@@ -143,7 +143,7 @@
       "volume": 0.65,
       "loop": true,
       "src": "https://zsf2196712353-ui.github.io/keke-xmas-web/audio/bgm.mp3",
-      "readyState": 3,
+      "readyState": 4,
       "currentTime": 0,
       "cuePressed": "true",
       "cueText": "♪BGM 播放中",
@@ -163,17 +163,17 @@
     },
     "countdown": {
       "before": {
-        "longText": "距离圣诞 363 天 05:51:28",
+        "longText": "距离圣诞 363 天 05:04:46",
         "shortText": "圣诞 363 天",
-        "title": "距离下一个圣诞还有 363 天 05:51:28",
+        "title": "距离下一个圣诞还有 363 天 05:04:46",
         "longDisplay": "none",
         "shortDisplay": "block",
         "chipVisible": true
       },
       "after": {
-        "longText": "距离圣诞 363 天 05:51:26",
+        "longText": "距离圣诞 363 天 05:04:44",
         "shortText": "圣诞 363 天",
-        "title": "距离下一个圣诞还有 363 天 05:51:26",
+        "title": "距离下一个圣诞还有 363 天 05:04:44",
         "longDisplay": "none",
         "shortDisplay": "block",
         "chipVisible": true
@@ -183,7 +183,7 @@
     "interactions": {
       "star": true,
       "fireworkToast": "✦ 点亮一片薄荷色烟花",
-      "sleigh": "雪橇 7.5s",
+      "sleigh": "雪橇 7.7s",
       "snowPressed": "true",
       "wish": "平安喜乐，得偿所愿",
       "gallery": 8,
@@ -200,21 +200,84 @@
         "hiddenHand": true
       }
     },
+    "rotateInPlace": {
+      "mark": "live-kept-1798282520623-o2b916",
+      "iframeSrcUnchanged": true,
+      "iframeReloaded": false,
+      "noAdditionalPlayCalls": true,
+      "noNetworkDuringRotate": true,
+      "bgm": {
+        "before": {
+          "paused": false,
+          "time": 9.093515,
+          "plays": 2
+        },
+        "portrait": {
+          "paused": false,
+          "time": 10.062948
+        },
+        "landscape": {
+          "paused": false,
+          "time": 15.664762
+        }
+      },
+      "preserved": {
+        "star": "1",
+        "wish": "平安喜乐，得偿所愿",
+        "panelKeptOpen": "gallery",
+        "selectedPhoto": "薄荷星河 12 · 24"
+      },
+      "logicalViewport": {
+        "portrait": {
+          "width": 844,
+          "height": 390
+        },
+        "landscape": {
+          "width": 844,
+          "height": 390
+        }
+      },
+      "portraitCountdown": {
+        "before": {
+          "longText": "距离圣诞 363 天 05:04:36",
+          "shortText": "圣诞 363 天",
+          "title": "距离下一个圣诞还有 363 天 05:04:36",
+          "longDisplay": "none",
+          "shortDisplay": "block",
+          "chipVisible": true
+        },
+        "after": {
+          "longText": "距离圣诞 363 天 05:04:34",
+          "shortText": "圣诞 363 天",
+          "title": "距离下一个圣诞还有 363 天 05:04:34",
+          "longDisplay": "none",
+          "shortDisplay": "block",
+          "chipVisible": true
+        },
+        "secondsElapsed": 2
+      },
+      "fireworkToast": "✦ 点亮一片薄荷色烟花",
+      "screenshots": [
+        "docs/evidence/web-live-rotate-portrait.png",
+        "docs/evidence/web-live-rotate-portrait-stage.png",
+        "docs/evidence/web-live-rotate-landscape.png"
+      ]
+    },
     "resources": [
       {
         "name": "https://zsf2196712353-ui.github.io/keke-xmas-web/main.jsbundle",
-        "durationMs": 8878,
+        "durationMs": 1500,
         "transferBytes": 214656,
         "decodedBytes": 759753
       }
     ],
     "requests": {
       "list": [
-        "https://zsf2196712353-ui.github.io/keke-xmas-web/index.html?live=1798279381373&viewport=iphone-12-landscape-844x390",
+        "https://zsf2196712353-ui.github.io/keke-xmas-web/index.html?live=1798282254226&viewport=iphone-12-landscape-844x390",
         "https://zsf2196712353-ui.github.io/keke-xmas-web/app.html?embed=1&sa_top=0.00&sa_right=0.00&sa_bottom=0.00&sa_left=0.00",
         "https://zsf2196712353-ui.github.io/keke-xmas-web/apple-touch-icon.png",
         "https://zsf2196712353-ui.github.io/keke-xmas-web/main.jsbundle",
-        "blob:https://zsf2196712353-ui.github.io/90153359-3219-4183-b9e8-7e56fc347d9a",
+        "blob:https://zsf2196712353-ui.github.io/3315a05c-41c5-4f9e-b111-feff44cf3092",
         "https://zsf2196712353-ui.github.io/keke-xmas-web/audio/bgm.mp3",
         "https://zsf2196712353-ui.github.io/keke-xmas-web/apple-touch-icon.png"
       ],
@@ -228,8 +291,8 @@
   "portrait": {
     "viewport": "390x844",
     "rotated": true,
-    "readyMs": 4558,
-    "buttonVisibleMs": 4558,
+    "readyMs": 10415,
+    "buttonVisibleMs": 10415,
     "initialPlayLog": 0,
     "gate": {
       "layout": {
@@ -316,8 +379,8 @@
       "volume": 0.65,
       "loop": true,
       "src": "https://zsf2196712353-ui.github.io/keke-xmas-web/audio/bgm.mp3",
-      "readyState": 4,
-      "currentTime": 0,
+      "readyState": 3,
+      "currentTime": 0.052245,
       "cuePressed": "true",
       "cueText": "♪BGM 播放中",
       "playCalls": 1
@@ -336,17 +399,17 @@
     },
     "countdown": {
       "before": {
-        "longText": "距离圣诞 363 天 05:51:03",
+        "longText": "距离圣诞 363 天 05:04:17",
         "shortText": "圣诞 363 天",
-        "title": "距离下一个圣诞还有 363 天 05:51:03",
+        "title": "距离下一个圣诞还有 363 天 05:04:17",
         "longDisplay": "none",
         "shortDisplay": "block",
         "chipVisible": true
       },
       "after": {
-        "longText": "距离圣诞 363 天 05:51:01",
+        "longText": "距离圣诞 363 天 05:04:15",
         "shortText": "圣诞 363 天",
-        "title": "距离下一个圣诞还有 363 天 05:51:01",
+        "title": "距离下一个圣诞还有 363 天 05:04:15",
         "longDisplay": "none",
         "shortDisplay": "block",
         "chipVisible": true
@@ -356,7 +419,7 @@
     "interactions": {
       "star": true,
       "fireworkToast": "✦ 点亮一片薄荷色烟花",
-      "sleigh": "雪橇 7.5s",
+      "sleigh": "雪橇 7.7s",
       "snowPressed": "true",
       "wish": "平安喜乐，得偿所愿",
       "gallery": 8,
@@ -376,18 +439,18 @@
     "resources": [
       {
         "name": "https://zsf2196712353-ui.github.io/keke-xmas-web/main.jsbundle",
-        "durationMs": 389,
+        "durationMs": 6256,
         "transferBytes": 214656,
         "decodedBytes": 759753
       }
     ],
     "requests": {
       "list": [
-        "https://zsf2196712353-ui.github.io/keke-xmas-web/index.html?live=1798279381373&viewport=iphone-12-portrait-390x844",
+        "https://zsf2196712353-ui.github.io/keke-xmas-web/index.html?live=1798282254226&viewport=iphone-12-portrait-390x844",
         "https://zsf2196712353-ui.github.io/keke-xmas-web/app.html?embed=1&sa_top=0.00&sa_right=0.00&sa_bottom=0.00&sa_left=0.00",
         "https://zsf2196712353-ui.github.io/keke-xmas-web/main.jsbundle",
-        "blob:https://zsf2196712353-ui.github.io/813188f4-95ae-41f8-8ca5-8de4ebe3bf73",
         "https://zsf2196712353-ui.github.io/keke-xmas-web/apple-touch-icon.png",
+        "blob:https://zsf2196712353-ui.github.io/dde80ead-d9c5-49f9-b666-0e8263c1c93a",
         "https://zsf2196712353-ui.github.io/keke-xmas-web/audio/bgm.mp3",
         "https://zsf2196712353-ui.github.io/keke-xmas-web/apple-touch-icon.png"
       ],
@@ -399,11 +462,12 @@
     "consoleErrors": []
   },
   "errors": [],
-  "finishedAt": "2026-12-26T10:09:12.067Z",
+  "finishedAt": "2026-12-26T10:55:53.759Z",
   "result": "pass",
   "notes": [
     "index.html 是轻量横版舞台壳，真实应用在 app.html（同源 iframe）；竖持物理屏时外层顺时针旋转 90°，iframe 内始终为横版逻辑视口。",
     "横屏 844×390 与竖持 390×844 两个无头 Chromium iPhone 12 视口均实际加载线上 HTTPS 资源、播放 BGM 并点击全部 Dock 功能；这不是实体 iPhone/iOS Safari 实测。",
+    "主视口额外执行运行中横竖切换：844×390 → 390×844 → 844×390，断言 iframe 不重载（window 标记保留、src 未改写、无额外 play 调用、无新网络请求），BGM 持续播放，面板/相册选中卡/星光/愿望等状态原样保留，竖持下烟花与倒计时仍可用。",
     "网页版首屏不内联约 22MB 手势模型并隐藏手势按钮；其余交互与 App 共用同一份场景逻辑。",
     "BGM 为独立 audio/bgm.mp3（Ikson - Christmas），SHA-256 与 App 内置 BGM 一致。"
   ]
