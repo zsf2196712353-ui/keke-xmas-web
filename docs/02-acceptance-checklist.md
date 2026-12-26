@@ -47,7 +47,7 @@
 | Dock / 功能 | 验收动作 | 结果 |
 |---|---|---|
 | 星光 | 点击在「聚拢成树 / 星光漂浮」间切换，`aria-pressed` 变化 | 本地 4 视口通过 |
-| 烟花 | 点击树旁/树顶/两侧起爆多簇薄荷色烟花 + toast | 8 视口测试通过 |
+| 烟花 | 点击树旁/树顶/两侧起爆多簇薄荷色烟花 + toast | 本地 4 + 线上 2 视口测试通过 |
 | 雪橇 | 点击鲁道夫拖雪橇绕树顶划过，按钮冷却计时 | 通过 |
 | 下雪 | 点击切换薄荷色暴风雪，再点回到小雪 | 通过 |
 | 许愿 | 输入/选快捷愿望，提交后愿望挂到树梢并本机保存最近 6 条 | 通过 |
@@ -56,7 +56,7 @@
 | 设置 | 三档画质、自动流畅、粒子 1000–10000、礼盒/彩球 0–600、五色、BGM 音量 0–100% | 面板与配置检查通过 |
 | 拖拽 / 双指缩放 / 双击复位 | 轨道控制（OrbitControls）+ `resetOrbit` 接口 | 延续原版实现；桌面鼠标/触屏均可用 |
 | 开场跳过 / 重播 | 跳过按钮直达树舞台；开场重播入口（保留） | 通过 |
-| 圣诞倒计时 | 顶部实时倒计时胶囊，年/月/日/时/分/秒按本地时间更新 | 截图 |
+| 圣诞倒计时 | 顶部胶囊显示「距离圣诞 D 天 HH:MM:SS」（窄屏为「圣诞 D 天」）；`title` 同步完整读秒。测试读取前后快照（间隔约 2.1 秒），断言读数真实递减 1–4 秒，且长/短文本与 `title` 一致 | 本地 4 视口 + 线上 2 视口通过（报告含 `countdown.before / after / secondsElapsed`） |
 | 桌面/需求 4 的 Camera 手势 | **Web 版不提供摄像头手势**（旧版网页端同样隐藏 `#handBtn`）；原生壳不在本次交付范围 | 设计边界，已写入 README |
 
 ## 4. 响应式与横竖屏
@@ -76,11 +76,11 @@
 | 项 | 验收方式 | 结果 |
 |---|---|---|
 | 单测 | `npm run build && npm test` | **14/14 通过**（文案 1 + 配置/画质/BGM/相册 4 + 美化 1 + offline 1 + 品牌隔离 1 + 手势 6） |
-| 本地浏览器验收 | `npm run test:web` | **4/4 视口 PASS**，每视口 8 项 Dock 全量点击 |
+| 本地浏览器验收 | `npm run test:web` | **4/4 视口 PASS**，每视口 8 项 Dock 全量点击 + 倒计时真实递减断言 |
 | 旧站回归 | 重新抓取旧站入口、app、js、BGM、图标并比对旧哈希 | **7/7 SAME**，记录在 `docs/evidence/old-site-regression.json` |
-| 线上部署 | GitHub Pages `workflow` 构建部署 | **成功**：Actions run `51922274117`（2026-12-26 08:33:15 UTC 完成）；线上地址 <https://zsf2196712353-ui.github.io/keke-xmas-web/> |
+| 线上部署 | GitHub Pages `workflow` 构建部署 | **成功**：Actions run `51922274117`、`51924441901`、`51925437274` 均完成（最新以 Actions 列表为准）；线上地址 <https://zsf2196712353-ui.github.io/keke-xmas-web/> |
 | 线上静态比对 | 新站 7 个线上文件与本地 `web/` 逐字节 SHA-256 | **7/7 一致**；`audio/bgm.mp3` 6874511 B，SHA-256 `9e9a5829…c86cca` |
-| 线上浏览器验收 | `npm run test:web:live`（真实公网 HTTPS） | **2/2 视口 PASS**：iPhone 12 横屏 844×390 + 竖持 390×844（旋转 90°）；8 项 Dock、开场/跳过、祝福双名、BGM 播放/暂停恢复全通过；请求 external=0、failed=0、pageErrors=0。报告：`docs/evidence/web-live-verify.json`；截图：`docs/evidence/web-live-*.png` |
+| 线上浏览器验收 | `npm run test:web:live`（真实公网 HTTPS） | **2/2 视口 PASS**：iPhone 12 横屏 844×390 + 竖持 390×844（旋转 90°）；8 项 Dock、开场/跳过、祝福双名、BGM 播放/暂停恢复、倒计时真实递减全通过；请求 external=0、failed=0、pageErrors=0。报告：`docs/evidence/web-live-verify.json`；截图：`docs/evidence/web-live-*.png` |
 
 ## 6. 已知边界（不藏）
 

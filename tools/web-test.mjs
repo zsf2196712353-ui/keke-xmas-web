@@ -410,6 +410,56 @@ async function runDockSmoke(frame, vp, shots, page) {
   return out;
 }
 
+// 倒计时验收：顶部胶囊必须显示圣诞倒计时，且真实读数持续走动（不是静态占位）。
+async function assertCountdown(frame, vpName) {
+  const read = () => frame.evaluate(() => {
+    const chip = document.querySelector('#countdownChip');
+    const long = document.querySelector('#countdownLong');
+    const short = document.querySelector('#countdownShort');
+    if (!chip || !long || !short) return null;
+    const chipStyle = getComputedStyle(chip);
+    return {
+      longText: long.textContent.trim(),
+      shortText: short.textContent.trim(),
+      title: chip.title || '',
+      longDisplay: getComputedStyle(long).display,
+      shortDisplay: getComputedStyle(short).display,
+      chipVisible: chipStyle.display !== 'none' && chipStyle.visibility !== 'hidden',
+    };
+  });
+  const before = await read();
+  assert.ok(before, `${vpName}: 找不到圣诞倒计时 DOM`);
+  assert.ok(before.chipVisible, `${vpName}: 圣诞倒计时胶囊不可见`);
+  assert.ok(before.longDisplay !== 'none' || before.shortDisplay !== 'none', `${vpName}: 倒计时两种文本都被隐藏`);
+
+  const first = before.title.match(/距离下一个圣诞还有\s*(\d+)\s*天\s*(\d{2}):(\d{2}):(\d{2})/);
+  if (first) {
+    const [, days, hours, minutes, seconds] = first;
+    const expected = `距离圣诞 ${days} 天 ${hours}:${minutes}:${seconds}`;
+    assert.equal(before.longText, expected, `${vpName}: 倒计时长文本与 title 不一致`);
+    assert.equal(before.shortText, `圣诞 ${days} 天`, `${vpName}: 倒计时短文本与剩余天数不一致`);
+
+    await frame.waitForTimeout(2100);
+    const after = await read();
+    assert.ok(after, `${vpName}: 倒计时 DOM 在观察期间消失`);
+    const second = after.title.match(/距离下一个圣诞还有\s*(\d+)\s*天\s*(\d{2}):(\d{2}):(\d{2})/);
+    assert.ok(second, `${vpName}: 倒计时 title 格式异常: ${after.title}`);
+    const beforeSec = Number(hours) * 3600 + Number(minutes) * 60 + Number(seconds);
+    const afterSec = Number(second[2]) * 3600 + Number(second[3]) * 60 + Number(second[4]);
+    // 剩余时间会随真实时间递减；跨分钟/跨天用一天取模还原实际流逝的秒数。
+    const elapsed = (beforeSec - afterSec + 86400) % 86400;
+    assert.ok(elapsed >= 1 && elapsed <= 4,
+      `${vpName}: 倒计时读数没有按秒推进（${before.title} → ${after.title}）`);
+    return { before, after, secondsElapsed: elapsed };
+  }
+
+  // 圣诞节当天倒计时归零，title 会切换成节日祝福，不再存在秒级读数。
+  assert.ok(before.title.includes('圣诞节'), `${vpName}: 倒计时 title 异常: ${before.title}`);
+  assert.equal(before.longText, '距离圣诞 0 天 00:00:00', `${vpName}: 圣诞当天长文本应为 0 天 00:00:00`);
+  assert.equal(before.shortText, '圣诞 0 天', `${vpName}: 圣诞当天短文本应为 0 天`);
+  return { before, after: before, secondsElapsed: 0, christmasDay: true };
+}
+
 try {
   for (const vp of viewports) {
     const context = await browser.newContext({
@@ -569,6 +619,9 @@ try {
     assert.ok(summary.stageText.beautify?.pearls > 0, '珍珠灯串应启用');
     await page.screenshot({ path: path.join(shots, `web-stage-${vp.name}.png`) });
 
+    // 倒计时：真实读数按秒推进，横屏与竖持都必须通过。
+    summary.countdown = await assertCountdown(frame, vp.name);
+
     // 全部 8 个 Dock 功能 + 星光/暴风雪状态 + 音频/设置，横屏与竖持都完整点击。
     summary.interactions = await runDockSmoke(frame, vp, shots, page);
     assert.equal(summary.interactions.snowPressed, 'true');
@@ -605,6 +658,11 @@ try {
       stageOverflow: summary.layouts.stage.docScrollWidth - summary.layouts.stage.innerWidth,
       stageCueText: summary.stageText.cueText,
       audioRequests: summary.audioRequests,
+      countdown: {
+        before: summary.countdown.before.title,
+        after: summary.countdown.after.title,
+        secondsElapsed: summary.countdown.secondsElapsed,
+      },
       interactions: {
         star: !!summary.interactions.starOn,
         fireworks: summary.interactions.fireworkToast,

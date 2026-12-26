@@ -85,9 +85,9 @@ npm run test:web
 npm run test:web:live
 ```
 
-`npm run test:web` 在本地 `127.0.0.1` 起临时静态服务，跑四个视口：iPhone SE 横屏、iPhone 12 横屏、iPhone 15 Pro Max 横屏、iPhone 12 竖持（内部旋转 90°），每视口完整点击 8 项 Dock。
+`npm run test:web` 在本地 `127.0.0.1` 起临时静态服务，跑四个视口：iPhone SE 横屏、iPhone 12 横屏、iPhone 15 Pro Max 横屏、iPhone 12 竖持（内部旋转 90°）。每视口完整点击 8 项 Dock，并在树舞台读取倒计时 `title` 前后快照（间隔约 2.1 秒），断言剩余时间真实递减 1–4 秒、长/短文本与 `title` 一致。
 
-`npm run test:web:live` 访问上面的公网 HTTPS 地址：先校验 7 个线上文件与本地 `web/` 哈希完全一致，再在 iPhone 12 横屏 844×390 与竖持 390×844 跑完整交互 + BGM 播放断言。
+`npm run test:web:live` 访问上面的公网 HTTPS 地址：先校验 7 个线上文件与本地 `web/` 哈希完全一致，再在 iPhone 12 横屏 844×390 与竖持 390×844 跑完整交互 + BGM 播放 + 倒计时递减断言；报告写入 `docs/evidence/web-live-verify.json`。
 
 ## 6. 发布更新
 

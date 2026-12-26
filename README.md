@@ -55,7 +55,7 @@ npm run serve
 npm run build
 npm test
 
-# 本地浏览器全量验收：3 个横屏 + 1 个竖持（内部转 90°），每个视口逐项点击 8 个 Dock
+# 本地浏览器全量验收：3 个横屏 + 1 个竖持（内部转 90°），每个视口逐项点击 8 个 Dock 并断言倒计时真实读秒递减
 CHROME_PATH="C:/Users/86187/AppData/Local/Google/Chrome/Application/chrome.exe" npm run test:web
 
 # 线上验收：需先部署到 GitHub Pages；逐字节核对线上/本地，再跑横竖两视口
@@ -67,7 +67,7 @@ CHROME_PATH="C:/Users/86187/AppData/Local/Google/Chrome/Application/chrome.exe" 
 - 浏览器截图：`shots/web-*.png`
 - 结构化报告：`docs/evidence/web-verify.json`
 
-`npm run test:web:live` 输出 `docs/evidence/web-live-verify.json` 及线上小站截图，并验证线上 `index / app / main.jsbundle / manifest / icons / bgm` 的 SHA-256 与本地 `web/` 一致。
+`npm run test:web:live` 输出 `docs/evidence/web-live-verify.json` 及线上小站截图；先验证线上 `index / app / main.jsbundle / manifest / icons / bgm` 的 SHA-256 与本地 `web/` 一致，再在横竖两个视口跑完 8 个 Dock 与倒计时真实递减断言。
 
 ### 换图标
 

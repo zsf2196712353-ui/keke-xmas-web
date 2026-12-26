@@ -1,6 +1,6 @@
 {
-  "startedAt": "2026-12-26T08:52:06.215Z",
-  "baseUrl": "http://127.0.0.1:57921/",
+  "startedAt": "2026-12-26T09:08:08.280Z",
+  "baseUrl": "http://127.0.0.1:54489/",
   "static": {
     "index.html": {
       "status": 200,
@@ -59,14 +59,14 @@
           "bodyScrollWidth": 667,
           "items": {
             "#enterBtn": {
-              "x": 206.796875,
-              "y": 239.6783905029297,
-              "left": 206.796875,
-              "right": 460.171875,
-              "top": 239.6783905029297,
-              "bottom": 280.67840576171875,
+              "x": 206.8125,
+              "y": 239.72560119628906,
+              "left": 206.8125,
+              "right": 460.1875,
+              "top": 239.72560119628906,
+              "bottom": 280.7255859375,
               "width": 253.375,
-              "height": 41.00001525878906,
+              "height": 40.99998474121094,
               "visible": true
             },
             "#webMusicBtn": {
@@ -324,6 +324,25 @@
           "haloEnabled": true
         }
       },
+      "countdown": {
+        "before": {
+          "longText": "距离圣诞 363 天 06:51:45",
+          "shortText": "圣诞 363 天",
+          "title": "距离下一个圣诞还有 363 天 06:51:45",
+          "longDisplay": "none",
+          "shortDisplay": "block",
+          "chipVisible": true
+        },
+        "after": {
+          "longText": "距离圣诞 363 天 06:51:43",
+          "shortText": "圣诞 363 天",
+          "title": "距离下一个圣诞还有 363 天 06:51:43",
+          "longDisplay": "none",
+          "shortDisplay": "block",
+          "chipVisible": true
+        },
+        "secondsElapsed": 2
+      },
       "interactions": {
         "starOn": "true",
         "starOff": "false",
@@ -377,13 +396,13 @@
           "items": {
             "#enterBtn": {
               "x": 295.296875,
-              "y": 254.4641876220703,
+              "y": 254.4285888671875,
               "left": 295.296875,
               "right": 548.671875,
-              "top": 254.4641876220703,
-              "bottom": 295.46417236328125,
+              "top": 254.4285888671875,
+              "bottom": 295.4285888671875,
               "width": 253.375,
-              "height": 40.99998474121094,
+              "height": 41,
               "visible": true
             },
             "#webMusicBtn": {
@@ -614,14 +633,14 @@
         "muted": false,
         "volume": 0.65,
         "loop": true,
-        "src": "http://127.0.0.1:57921/audio/bgm.mp3",
+        "src": "http://127.0.0.1:54489/audio/bgm.mp3",
         "cuePressed": "true",
         "cueText": "♪BGM 播放中",
         "cueClass": "playing",
         "playLog": [
           {
-            "t": 2158.100000023842,
-            "src": "http://127.0.0.1:57921/audio/bgm.mp3",
+            "t": 2710.3000000715256,
+            "src": "http://127.0.0.1:54489/audio/bgm.mp3",
             "muted": false,
             "volume": 0.65,
             "loop": true
@@ -664,11 +683,30 @@
           "haloEnabled": true
         }
       },
+      "countdown": {
+        "before": {
+          "longText": "距离圣诞 363 天 06:51:32",
+          "shortText": "圣诞 363 天",
+          "title": "距离下一个圣诞还有 363 天 06:51:32",
+          "longDisplay": "none",
+          "shortDisplay": "block",
+          "chipVisible": true
+        },
+        "after": {
+          "longText": "距离圣诞 363 天 06:51:30",
+          "shortText": "圣诞 363 天",
+          "title": "距离下一个圣诞还有 363 天 06:51:30",
+          "longDisplay": "none",
+          "shortDisplay": "block",
+          "chipVisible": true
+        },
+        "secondsElapsed": 2
+      },
       "interactions": {
         "starOn": "true",
         "starOff": "false",
         "fireworkToast": "✦ 点亮一片薄荷色烟花",
-        "sleigh": "雪橇 7.7s",
+        "sleigh": "雪橇 7.8s",
         "sleighPressed": null,
         "snowPressed": "true",
         "snowToast": "❄ 雪下大了，今夜是薄荷色暴风雪",
@@ -717,11 +755,11 @@
           "items": {
             "#enterBtn": {
               "x": 339.296875,
-              "y": 278.1734313964844,
+              "y": 277.92303466796875,
               "left": 339.296875,
               "right": 592.671875,
-              "top": 278.1734313964844,
-              "bottom": 319.1734313964844,
+              "top": 277.92303466796875,
+              "bottom": 318.92303466796875,
               "width": 253.375,
               "height": 41,
               "visible": true
@@ -981,6 +1019,25 @@
           "haloEnabled": true
         }
       },
+      "countdown": {
+        "before": {
+          "longText": "距离圣诞 363 天 06:51:20",
+          "shortText": "圣诞 363 天",
+          "title": "距离下一个圣诞还有 363 天 06:51:20",
+          "longDisplay": "none",
+          "shortDisplay": "block",
+          "chipVisible": true
+        },
+        "after": {
+          "longText": "距离圣诞 363 天 06:51:18",
+          "shortText": "圣诞 363 天",
+          "title": "距离下一个圣诞还有 363 天 06:51:18",
+          "longDisplay": "none",
+          "shortDisplay": "block",
+          "chipVisible": true
+        },
+        "secondsElapsed": 2
+      },
       "interactions": {
         "starOn": "true",
         "starOff": "false",
@@ -1034,13 +1091,13 @@
           "items": {
             "#enterBtn": {
               "x": 295.296875,
-              "y": 254.56336975097656,
+              "y": 254.34375,
               "left": 295.296875,
               "right": 548.671875,
-              "top": 254.56336975097656,
-              "bottom": 295.5633544921875,
+              "top": 254.34375,
+              "bottom": 295.34375,
               "width": 253.375,
-              "height": 40.99998474121094,
+              "height": 41,
               "visible": true
             },
             "#webMusicBtn": {
@@ -1298,6 +1355,25 @@
           "haloEnabled": true
         }
       },
+      "countdown": {
+        "before": {
+          "longText": "距离圣诞 363 天 06:51:05",
+          "shortText": "圣诞 363 天",
+          "title": "距离下一个圣诞还有 363 天 06:51:05",
+          "longDisplay": "none",
+          "shortDisplay": "block",
+          "chipVisible": true
+        },
+        "after": {
+          "longText": "距离圣诞 363 天 06:51:03",
+          "shortText": "圣诞 363 天",
+          "title": "距离下一个圣诞还有 363 天 06:51:03",
+          "longDisplay": "none",
+          "shortDisplay": "block",
+          "chipVisible": true
+        },
+        "secondsElapsed": 2
+      },
       "interactions": {
         "starOn": "true",
         "starOff": "false",
@@ -1352,6 +1428,6 @@
       "./icon-512.png"
     ]
   },
-  "finishedAt": "2026-12-26T08:52:45.500Z",
+  "finishedAt": "2026-12-26T09:09:01.865Z",
   "result": "pass"
 }
