@@ -1,6 +1,6 @@
 {
-  "startedAt": "2026-12-26T10:01:28.423Z",
-  "baseUrl": "http://127.0.0.1:64150/",
+  "startedAt": "2026-12-26T10:47:24.926Z",
+  "baseUrl": "http://127.0.0.1:54567/",
   "static": {
     "index.html": {
       "status": 200,
@@ -60,11 +60,11 @@
           "items": {
             "#enterBtn": {
               "x": 206.8125,
-              "y": 239.66073608398438,
+              "y": 239.640625,
               "left": 206.8125,
               "right": 460.1875,
-              "top": 239.66073608398438,
-              "bottom": 280.6607360839844,
+              "top": 239.640625,
+              "bottom": 280.640625,
               "width": 253.375,
               "height": 41,
               "visible": true
@@ -326,17 +326,17 @@
       },
       "countdown": {
         "before": {
-          "longText": "距离圣诞 363 天 05:58:20",
+          "longText": "距离圣诞 363 天 05:12:22",
           "shortText": "圣诞 363 天",
-          "title": "距离下一个圣诞还有 363 天 05:58:20",
+          "title": "距离下一个圣诞还有 363 天 05:12:22",
           "longDisplay": "none",
           "shortDisplay": "block",
           "chipVisible": true
         },
         "after": {
-          "longText": "距离圣诞 363 天 05:58:18",
+          "longText": "距离圣诞 363 天 05:12:20",
           "shortText": "圣诞 363 天",
-          "title": "距离下一个圣诞还有 363 天 05:58:18",
+          "title": "距离下一个圣诞还有 363 天 05:12:20",
           "longDisplay": "none",
           "shortDisplay": "block",
           "chipVisible": true
@@ -347,7 +347,7 @@
         "starOn": "true",
         "starOff": "false",
         "fireworkToast": "✦ 点亮一片薄荷色烟花",
-        "sleigh": "雪橇 7.7s",
+        "sleigh": "雪橇 7.6s",
         "sleighPressed": null,
         "snowPressed": "true",
         "snowToast": "❄ 雪下大了，今夜是薄荷色暴风雪",
@@ -633,14 +633,14 @@
         "muted": false,
         "volume": 0.65,
         "loop": true,
-        "src": "http://127.0.0.1:64150/audio/bgm.mp3",
+        "src": "http://127.0.0.1:54567/audio/bgm.mp3",
         "cuePressed": "true",
         "cueText": "♪BGM 播放中",
         "cueClass": "playing",
         "playLog": [
           {
-            "t": 4750.100000023842,
-            "src": "http://127.0.0.1:64150/audio/bgm.mp3",
+            "t": 5385.300000071526,
+            "src": "http://127.0.0.1:54567/audio/bgm.mp3",
             "muted": false,
             "volume": 0.65,
             "loop": true
@@ -685,17 +685,17 @@
       },
       "countdown": {
         "before": {
-          "longText": "距离圣诞 363 天 05:57:59",
+          "longText": "距离圣诞 363 天 05:11:58",
           "shortText": "圣诞 363 天",
-          "title": "距离下一个圣诞还有 363 天 05:57:59",
+          "title": "距离下一个圣诞还有 363 天 05:11:58",
           "longDisplay": "none",
           "shortDisplay": "block",
           "chipVisible": true
         },
         "after": {
-          "longText": "距离圣诞 363 天 05:57:57",
+          "longText": "距离圣诞 363 天 05:11:56",
           "shortText": "圣诞 363 天",
-          "title": "距离下一个圣诞还有 363 天 05:57:57",
+          "title": "距离下一个圣诞还有 363 天 05:11:56",
           "longDisplay": "none",
           "shortDisplay": "block",
           "chipVisible": true
@@ -706,7 +706,7 @@
         "starOn": "true",
         "starOff": "false",
         "fireworkToast": "✦ 点亮一片薄荷色烟花",
-        "sleigh": "雪橇 7.6s",
+        "sleigh": "雪橇 7.4s",
         "sleighPressed": null,
         "snowPressed": "true",
         "snowToast": "❄ 雪下大了，今夜是薄荷色暴风雪",
@@ -731,6 +731,73 @@
           "uploadBgm": true,
           "hiddenHand": true
         }
+      },
+      "rotateInPlace": {
+        "mark": "kept-1798282097318-3ug5ut",
+        "iframeSrcUnchanged": true,
+        "noAdditionalPlayCalls": true,
+        "noNetworkDuringRotate": true,
+        "bgm": {
+          "before": {
+            "paused": false,
+            "time": 18.930068,
+            "plays": 2
+          },
+          "portrait": {
+            "paused": false,
+            "time": 20.027211
+          },
+          "landscape": {
+            "paused": false,
+            "time": 27.158639
+          }
+        },
+        "preserved": {
+          "star": "1",
+          "mode": "star",
+          "wish": "平安喜乐，得偿所愿",
+          "snow": "false",
+          "weather": false,
+          "focusCardWhilePanelOpen": 1,
+          "selectedPhotoWhilePanelOpen": "薄荷星河 12 · 24",
+          "panelKeptOpenDuringRotate": "gallery",
+          "cards": 8
+        },
+        "logicalViewport": {
+          "portrait": {
+            "width": 844,
+            "height": 390
+          },
+          "landscape": {
+            "width": 844,
+            "height": 390
+          }
+        },
+        "portraitCountdown": {
+          "before": {
+            "longText": "距离圣诞 363 天 05:11:39",
+            "shortText": "圣诞 363 天",
+            "title": "距离下一个圣诞还有 363 天 05:11:39",
+            "longDisplay": "none",
+            "shortDisplay": "block",
+            "chipVisible": true
+          },
+          "after": {
+            "longText": "距离圣诞 363 天 05:11:37",
+            "shortText": "圣诞 363 天",
+            "title": "距离下一个圣诞还有 363 天 05:11:37",
+            "longDisplay": "none",
+            "shortDisplay": "block",
+            "chipVisible": true
+          },
+          "secondsElapsed": 2
+        },
+        "fireworkToast": "✦ 点亮一片薄荷色烟花",
+        "screenshots": [
+          "shots/web-rotate-portrait-panel-390x844.png",
+          "shots/web-rotate-portrait-390x844.png",
+          "shots/web-rotate-landscape-844x390.png"
+        ]
       },
       "responses": {
         "total": 7,
@@ -1021,17 +1088,17 @@
       },
       "countdown": {
         "before": {
-          "longText": "距离圣诞 363 天 05:57:38",
+          "longText": "距离圣诞 363 天 05:11:24",
           "shortText": "圣诞 363 天",
-          "title": "距离下一个圣诞还有 363 天 05:57:38",
+          "title": "距离下一个圣诞还有 363 天 05:11:24",
           "longDisplay": "none",
           "shortDisplay": "block",
           "chipVisible": true
         },
         "after": {
-          "longText": "距离圣诞 363 天 05:57:36",
+          "longText": "距离圣诞 363 天 05:11:22",
           "shortText": "圣诞 363 天",
-          "title": "距离下一个圣诞还有 363 天 05:57:36",
+          "title": "距离下一个圣诞还有 363 天 05:11:22",
           "longDisplay": "none",
           "shortDisplay": "block",
           "chipVisible": true
@@ -1042,7 +1109,7 @@
         "starOn": "true",
         "starOff": "false",
         "fireworkToast": "✦ 点亮一片薄荷色烟花",
-        "sleigh": "雪橇 7.4s",
+        "sleigh": "雪橇 7.5s",
         "sleighPressed": null,
         "snowPressed": "true",
         "snowToast": "❄ 雪下大了，今夜是薄荷色暴风雪",
@@ -1357,28 +1424,28 @@
       },
       "countdown": {
         "before": {
-          "longText": "距离圣诞 363 天 05:57:16",
+          "longText": "距离圣诞 363 天 05:10:59",
           "shortText": "圣诞 363 天",
-          "title": "距离下一个圣诞还有 363 天 05:57:16",
+          "title": "距离下一个圣诞还有 363 天 05:10:59",
           "longDisplay": "none",
           "shortDisplay": "block",
           "chipVisible": true
         },
         "after": {
-          "longText": "距离圣诞 363 天 05:57:14",
+          "longText": "距离圣诞 363 天 05:10:56",
           "shortText": "圣诞 363 天",
-          "title": "距离下一个圣诞还有 363 天 05:57:14",
+          "title": "距离下一个圣诞还有 363 天 05:10:56",
           "longDisplay": "none",
           "shortDisplay": "block",
           "chipVisible": true
         },
-        "secondsElapsed": 2
+        "secondsElapsed": 3
       },
       "interactions": {
         "starOn": "true",
         "starOff": "false",
         "fireworkToast": "✦ 点亮一片薄荷色烟花",
-        "sleigh": "雪橇 7.7s",
+        "sleigh": "雪橇 7.5s",
         "sleighPressed": null,
         "snowPressed": "true",
         "snowToast": "❄ 雪下大了，今夜是薄荷色暴风雪",
@@ -1428,6 +1495,6 @@
       "./icon-512.png"
     ]
   },
-  "finishedAt": "2026-12-26T10:02:55.091Z",
+  "finishedAt": "2026-12-26T10:49:15.640Z",
   "result": "pass"
 }

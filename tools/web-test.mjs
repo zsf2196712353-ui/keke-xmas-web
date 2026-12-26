@@ -410,6 +410,208 @@ async function runDockSmoke(frame, vp, shots, page) {
   return out;
 }
 
+// 运行中横竖切换：外层从 0° 切到 90° 再切回，iframe 不能重新加载，BGM 与已做的交互状态要原样保留。
+async function runRotateInPlace(page, frame, vp, shots, requests) {
+  // 先制造明确的交互状态：星光切到「漂浮」；再打开相册选中第 2 张（面板保持打开），
+  // 用于验证「面板打开 + 选中卡」这类瞬时 UI 状态在旋转后也原样保留。
+  await frame.locator('#dock [data-action="star"]').click();
+  await frame.waitForFunction(() => document.querySelector('#app')?.dataset.star === '1', { timeout: 10000 });
+  await frame.locator('#dock [data-action="gallery"]').click();
+  await frame.waitForFunction(
+    () => document.querySelector('#panel')?.dataset.panel === 'gallery' && document.querySelectorAll('#photoGrid .photo-tile').length >= 8,
+    { timeout: 8000 },
+  );
+  await frame.locator('#photoGrid .photo-tile').nth(1).click();
+  await frame.waitForFunction(() => document.querySelector('#photoGrid .photo-tile.selected'), { timeout: 5000 });
+
+  const readOuter = () => page.evaluate(() => {
+    const stage = document.getElementById('xmasStage');
+    const f = document.getElementById('xmasFrame');
+    const sr = stage.getBoundingClientRect();
+    const fr = f.getBoundingClientRect();
+    const m = new DOMMatrixReadOnly(getComputedStyle(stage).transform === 'none' ? undefined : getComputedStyle(stage).transform);
+    return {
+      layout: document.body.dataset.layout,
+      rotationDeg: Math.round(Math.atan2(m.b, m.a) * 180 / Math.PI),
+      stageData: f.dataset.stage,
+      rotationData: f.dataset.rotation,
+      src: f.getAttribute('src'),
+      stageBox: { left: sr.left, top: sr.top, width: sr.width, height: sr.height },
+      frameBox: { left: fr.left, top: fr.top, width: fr.width, height: fr.height },
+      frameCount: document.querySelectorAll('iframe').length,
+      innerW: innerWidth, innerH: innerHeight,
+    };
+  });
+  const readInner = () => frame.evaluate(() => {
+    const a = window.__webLastAudio;
+    const st = window.KK?.state || {};
+    return {
+      mark: window.__rotateMark,
+      innerWidth, innerHeight,
+      plays: (window.__webPlayLog || []).length,
+      audioTime: a ? a.currentTime : null,
+      audioPaused: a ? a.paused : null,
+      audioSrc: a ? (a.currentSrc || a.src) : null,
+      star: document.querySelector('#app')?.dataset.star ?? null,
+      wish: document.querySelector('#wishFloat')?.textContent.trim() ?? null,
+      snow: document.querySelector('#dock [data-action="snow"]')?.getAttribute('aria-pressed') ?? null,
+      focusCard: Number.isInteger(st.focusCard) ? st.focusCard : null,
+      cards: Array.isArray(st.cards) ? st.cards.length : null,
+      mode: st.mode ?? null,
+      weather: typeof st.weather === 'boolean' ? st.weather : null,
+      panel: document.querySelector('#panel')?.dataset.panel ?? null,
+      selectedPhoto: document.querySelector('#photoGrid .photo-tile.selected')?.getAttribute('aria-label') ?? null,
+      dockButtons: document.querySelectorAll('#dock button').length,
+    };
+  });
+  async function expectLayout(layout, rotation, logicalW, logicalH, vpName) {
+    try {
+      await page.waitForFunction(([lay, rot, size]) => {
+        const f = document.getElementById('xmasFrame');
+        return document.body.dataset.layout === lay && f?.dataset.rotation === String(rot) && f?.dataset.stage === size;
+      }, [layout, rotation, `${logicalW}x${logicalH}`], { timeout: 10000 });
+    } catch (e) {
+      const snap = await page.evaluate(() => {
+        const f = document.getElementById('xmasFrame');
+        const vv = window.visualViewport;
+        return {
+          layout: document.body.dataset.layout, rot: f?.dataset.rotation, stage: f?.dataset.stage,
+          iw: innerWidth, ih: innerHeight, vv: vv ? [vv.width, vv.height, vv.scale] : null,
+          src: f?.getAttribute('src'),
+        };
+      });
+      throw new Error(`${vpName}: expectLayout(${layout}, ${rotation}, ${logicalW}x${logicalH}) 超时，当前=${JSON.stringify(snap)}`);
+    }
+    await page.waitForTimeout(900);
+    const outer = await readOuter();
+    assert.equal(outer.layout, layout, `${vpName}: 旋转后外层 data-layout=${outer.layout}`);
+    assert.equal(outer.rotationDeg, rotation, `${vpName}: 旋转后舞台角度=${outer.rotationDeg}`);
+    assert.equal(outer.rotationData, String(rotation), `${vpName}: 旋转后 iframe data-rotation=${outer.rotationData}`);
+    assert.equal(outer.stageData, `${logicalW}x${logicalH}`, `${vpName}: 旋转后逻辑舞台=${outer.stageData}`);
+    assert.equal(outer.frameCount, 1, `${vpName}: 旋转后 iframe 数量=${outer.frameCount}`);
+    for (const [key, box] of [['stage', outer.stageBox], ['frame', outer.frameBox]]) {
+      assert.ok(box.left >= -1 && box.top >= -1 && box.width >= outer.innerW - 1.5 && box.height >= outer.innerH - 1.5,
+        `${vpName}: 旋转后 ${key} 未铺满视口 ${JSON.stringify(box)}`);
+    }
+    const inner = await readInner();
+    assert.equal(inner.innerWidth, logicalW, `${vpName}: 旋转后 iframe 逻辑宽=${inner.innerWidth}`);
+    assert.equal(inner.innerHeight, logicalH, `${vpName}: 旋转后 iframe 逻辑高=${inner.innerHeight}`);
+    return { outer, inner };
+  }
+
+  const before = await frame.evaluate(() => {
+    window.__rotateMark = 'kept-' + Date.now() + '-' + Math.random().toString(36).slice(2, 8);
+    const a = window.__webLastAudio;
+    const st = window.KK?.state || {};
+    return {
+      mark: window.__rotateMark,
+      plays: (window.__webPlayLog || []).length,
+      audioTime: a ? a.currentTime : null,
+      audioPaused: a ? a.paused : null,
+      star: document.querySelector('#app')?.dataset.star ?? null,
+      wish: document.querySelector('#wishFloat')?.textContent.trim() ?? null,
+      snow: document.querySelector('#dock [data-action="snow"]')?.getAttribute('aria-pressed') ?? null,
+      focusCard: Number.isInteger(st.focusCard) ? st.focusCard : null,
+      cards: Array.isArray(st.cards) ? st.cards.length : null,
+      mode: st.mode ?? null,
+      weather: typeof st.weather === 'boolean' ? st.weather : null,
+      panel: document.querySelector('#panel')?.dataset.panel ?? null,
+      selectedPhoto: document.querySelector('#photoGrid .photo-tile.selected')?.getAttribute('aria-label') ?? null,
+    };
+  });
+  const beforeOuter = await readOuter();
+  const requestsBefore = requests.length;
+  assert.equal(before.star, '1');
+  assert.equal(before.audioPaused, false, `${vp.name}: 旋转前 BGM 应在播放`);
+  assert.ok(before.wish && before.wish.length > 0, `${vp.name}: 旋转前应有已挂树梢的愿望`);
+  assert.ok(before.focusCard >= 0 && before.cards === 8, `${vp.name}: 旋转前应有选中的相册卡（focusCard=${before.focusCard}, cards=${before.cards}）`);
+  assert.equal(before.panel, 'gallery', `${vp.name}: 旋转前相册面板应处于打开状态`);
+  assert.ok(before.selectedPhoto, `${vp.name}: 旋转前相册面板应有选中的相册卡`);
+
+  // 1) 844×390 横持 → 390×844 竖持（外层顺时针 90°，内部仍是 844×390）
+  await page.setViewportSize({ width: vp.height, height: vp.width });
+  const portrait = await expectLayout('rotated', 90, vp.width, vp.height, `${vp.name}→竖持`);
+  assert.equal(portrait.outer.src, beforeOuter.src, `${vp.name}: 旋转后 iframe 的 src 被改写（疑似重载）`);
+  assert.equal(portrait.inner.mark, before.mark, `${vp.name}: 竖持后 iframe 的 window 标记丢失（iframe 被重新加载）`);
+  assert.equal(portrait.inner.plays, before.plays, `${vp.name}: 旋转触发了额外的 audio.play()（播放器被重建）`);
+  assert.equal(portrait.inner.audioPaused, false, `${vp.name}: 竖持后 BGM 被暂停`);
+  assert.ok(portrait.inner.audioTime !== null && portrait.inner.audioTime + 0.05 >= before.audioTime,
+    `${vp.name}: 竖持后 BGM 进度倒退 ${before.audioTime} → ${portrait.inner.audioTime}`);
+  assert.ok(portrait.inner.audioSrc && /\/audio\/bgm\.mp3$/.test(portrait.inner.audioSrc), `${vp.name}: 竖持后音频地址异常`);
+  assert.equal(portrait.inner.star, before.star, `${vp.name}: 竖持后星光状态丢失`);
+  assert.equal(portrait.inner.wish, before.wish, `${vp.name}: 竖持后愿望浮字丢失`);
+  assert.equal(portrait.inner.snow, before.snow, `${vp.name}: 竖持后下雪状态丢失`);
+  assert.equal(portrait.inner.weather, before.weather, `${vp.name}: 竖持后降雪天气状态丢失`);
+  assert.equal(portrait.inner.focusCard, before.focusCard, `${vp.name}: 竖持后相册选中索引丢失 ${before.focusCard} → ${portrait.inner.focusCard}`);
+  assert.equal(portrait.inner.cards, before.cards, `${vp.name}: 竖持后相册卡片数变化`);
+  assert.equal(portrait.inner.panel, 'gallery', `${vp.name}: 竖持后相册面板被关闭（瞬时 UI 状态丢失）`);
+  assert.equal(portrait.inner.selectedPhoto, before.selectedPhoto, `${vp.name}: 竖持后相册选中卡丢失`);
+  assert.equal(portrait.inner.mode, before.mode, `${vp.name}: 竖持后星光模式状态丢失`);
+  assert.ok(portrait.inner.dockButtons >= 8, `${vp.name}: 竖持后 Dock 按钮数不足`);
+  assert.equal(requests.length, requestsBefore, `${vp.name}: 旋转过程中产生了新的网络请求 ${JSON.stringify(requests.slice(requestsBefore))}`);
+
+  // 竖持后继续操作：先关掉相册面板，再验证下雪可切换、烟花有提示、倒计时继续按秒走
+  await frame.waitForTimeout(500);
+  await page.screenshot({ path: path.join(shots, 'web-rotate-portrait-panel-390x844.png') });
+  await closePanelAndWait(frame);
+  const snowNow = portrait.inner.snow === 'true' ? 'false' : 'true';
+  await frame.locator('#dock [data-action="snow"]').click();
+  await frame.waitForFunction(
+    (want) => document.querySelector('#dock [data-action="snow"]')?.getAttribute('aria-pressed') === want,
+    snowNow, { timeout: 5000 });
+  await frame.locator('#dock [data-action="snow"]').click();
+  await frame.waitForFunction(
+    (want) => document.querySelector('#dock [data-action="snow"]')?.getAttribute('aria-pressed') === want,
+    portrait.inner.snow, { timeout: 5000 });
+  await frame.locator('#dock [data-action="firework"]').click();
+  await frame.waitForTimeout(250);
+  const fireworkToast = await frame.locator('#toast').textContent();
+  assert.ok(fireworkToast.includes('烟花'), `${vp.name}: 竖持后点烟花没有提示`);
+  const portraitCountdown = await assertCountdown(frame, `${vp.name}→竖持`);
+  await page.screenshot({ path: path.join(shots, 'web-rotate-portrait-390x844.png') });
+
+  // 2) 再转回 844×390 横持：仍是同一个 iframe 与同一份状态
+  await page.setViewportSize({ width: vp.width, height: vp.height });
+  const back = await expectLayout('landscape', 0, vp.width, vp.height, `${vp.name}→转回横持`);
+  assert.equal(back.outer.src, beforeOuter.src, `${vp.name}: 转回横持后 iframe src 被改写`);
+  assert.equal(back.inner.mark, before.mark, `${vp.name}: 转回横持后 iframe 被重新加载`);
+  assert.equal(back.inner.plays, before.plays, `${vp.name}: 转回横持后播放器被重建`);
+  assert.equal(back.inner.audioPaused, false, `${vp.name}: 转回横持后 BGM 被暂停`);
+  assert.equal(back.inner.star, before.star, `${vp.name}: 转回横持后星光状态丢失`);
+  assert.equal(back.inner.wish, before.wish, `${vp.name}: 转回横持后愿望浮字丢失`);
+  assert.equal(back.inner.panel, null, `${vp.name}: 转回横持后相册面板应保持已关闭`);
+  assert.equal(back.inner.weather, before.weather, `${vp.name}: 转回横持后降雪天气状态丢失`);
+  assert.equal(back.inner.cards, before.cards, `${vp.name}: 转回横持后相册卡片数变化`);
+  assert.equal(back.inner.mode, before.mode, `${vp.name}: 转回横持后星光模式状态丢失`);
+  assert.equal(requests.length, requestsBefore, `${vp.name}: 旋转往返过程中产生了新的网络请求`);
+  await page.screenshot({ path: path.join(shots, 'web-rotate-landscape-844x390.png') });
+
+  // 收尾：把星光关回「聚拢」，不影响后续断言
+  await frame.locator('#dock [data-action="star"]').click();
+  await frame.waitForFunction(() => document.querySelector('#app')?.dataset.star === '0', { timeout: 10000 });
+
+  return {
+    mark: before.mark,
+    iframeSrcUnchanged: true,
+    noAdditionalPlayCalls: true,
+    noNetworkDuringRotate: true,
+    bgm: {
+      before: { paused: before.audioPaused, time: before.audioTime, plays: before.plays },
+      portrait: { paused: portrait.inner.audioPaused, time: portrait.inner.audioTime },
+      landscape: { paused: back.inner.audioPaused, time: back.inner.audioTime },
+    },
+    preserved: {
+      star: before.star, mode: before.mode, wish: before.wish, snow: before.snow, weather: before.weather,
+      focusCardWhilePanelOpen: before.focusCard, selectedPhotoWhilePanelOpen: before.selectedPhoto,
+      panelKeptOpenDuringRotate: 'gallery', cards: before.cards,
+    },
+    logicalViewport: { portrait: { width: portrait.inner.innerWidth, height: portrait.inner.innerHeight }, landscape: { width: back.inner.innerWidth, height: back.inner.innerHeight } },
+    portraitCountdown,
+    fireworkToast,
+    screenshots: ['shots/web-rotate-portrait-panel-390x844.png', 'shots/web-rotate-portrait-390x844.png', 'shots/web-rotate-landscape-844x390.png'],
+  };
+}
+
 // 倒计时验收：顶部胶囊必须显示圣诞倒计时，且真实读数持续走动（不是静态占位）。
 async function assertCountdown(frame, vpName) {
   const read = () => frame.evaluate(() => {
@@ -630,6 +832,11 @@ try {
     assert.equal(summary.interactions.starOn, 'true');
     assert.equal(summary.interactions.starOff, 'false');
 
+    // 运行中横竖切换（844×390 ↔ 390×844）：iframe 不重载、BGM 不断、已做的交互状态保留。
+    if (vp.primary) {
+      summary.rotateInPlace = await runRotateInPlace(page, frame, vp, shots, requests);
+    }
+
     summary.responses = {
       total: requests.length,
       bad: badResponses,
@@ -674,6 +881,14 @@ try {
         settings: summary.interactions.settings.title,
       },
       totalRequests: summary.responses.total,
+      rotateInPlace: summary.rotateInPlace
+        ? {
+          iframeReloaded: false,
+          bgmKept: !summary.rotateInPlace.bgm.portrait.paused && !summary.rotateInPlace.bgm.landscape.paused,
+          logicalViewport: summary.rotateInPlace.logicalViewport,
+          portraitCountdown: `${summary.rotateInPlace.portraitCountdown.secondsElapsed}s`,
+        }
+        : undefined,
     })}`);
   }
 } finally {
