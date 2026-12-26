@@ -52,7 +52,8 @@ const staticFiles = [
   'icon-512.png',
 ];
 for (const rel of staticFiles) {
-  const res = await fetch(`${liveBase}${rel}?live=${stamp}`, { signal: AbortSignal.timeout(150000) });
+  // GitHub Pages 的 6.9 MB BGM 首次回源可能较慢，给足 10 分钟；缓存命中后通常数秒完成。
+  const res = await fetch(`${liveBase}${rel}?live=${stamp}`, { signal: AbortSignal.timeout(600000) });
   assert.equal(res.status, 200, `${rel} 线上 HTTP ${res.status}`);
   const body = Buffer.from(await res.arrayBuffer());
   const disk = fs.readFileSync(path.join(webDir, rel));

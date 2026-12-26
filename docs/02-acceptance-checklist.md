@@ -11,8 +11,8 @@
 | 相册占位卡 | 8 张；含「可可老师」「徐可」卡 |
 | 旧人物名 / 旧称呼 / 旧品牌 slug | 源码、offline、web 产物扫描均为 0（`tests/logic.test.mjs` 断言） |
 | 独立目录 | `C:\Users\86187\Desktop\圣诞树-可可老师` |
-| 独立 Git 仓库 | `zsf2196712353-ui/keke-xmas-web`（独立初始提交，不继承旧仓库历史） |
-| 旧站 / 旧仓库 / 旧 APK、IPA、压缩包 | 未修改；旧站线上资源 SHA-256 在最终验收时复核 |
+| 独立 Git 仓库 | <https://github.com/zsf2196712353-ui/keke-xmas-web>（独立 `git init`，不继承旧仓库历史；交付分支 `main`） |
+| 旧站 / 旧仓库 / 旧 APK、IPA、压缩包 | 旧仓库仍在 `d192f1b` 且工作树干净；重新抓取旧站 `index / app / main.jsbundle / BGM / manifest / 2 个图标`，7 个文件字节数与 SHA-256 与 2026-12-15 基线**全部一致**，见 `docs/evidence/old-site-regression.json` |
 
 ## 1. 外观与粒子质感
 
@@ -28,7 +28,7 @@
 | 美化新增④：地面溢光 | 树底暖色光斑 `groundAura`，与原有环带/雾一起增强落地感 | 截图 |
 | 美化新增⑤：上行流光波 | 主粒子着色器叠加沿高度上行光波，树体不呆板 | 截图 / 源码 |
 | 树顶装饰 | 心形粒子星尘水晶球（原版保留） | 截图 |
-| 图标 | 从**新站**实时截图生成 `brand/icon-source.png` → `web/apple-touch-icon.png`（180）与 `web/icon-512.png`（512），不沿用旧图 | 文件哈希 / 图片检查 |
+| 图标 | 从**新站**实时截图生成 `brand/icon-source.png`（810×810）→ `web/apple-touch-icon.png`（180×180）与 `web/icon-512.png`（512×512），不沿用旧图 | 图片检查通过；线上图标 SHA-256 与本地一致 |
 
 ## 2. 开场与祝福
 
@@ -77,8 +77,10 @@
 |---|---|---|
 | 单测 | `npm run build && npm test` | **14/14 通过**（文案 1 + 配置/画质/BGM/相册 4 + 美化 1 + offline 1 + 品牌隔离 1 + 手势 6） |
 | 本地浏览器验收 | `npm run test:web` | **4/4 视口 PASS**，每视口 8 项 Dock 全量点击 |
-| 旧站回归 | 重新抓取旧站入口、app、js、BGM、图标并比对旧哈希 | 结果见线上验收报告 / 最终回复 |
-| 线上部署 | GitHub Pages `workflow` 构建部署 | 见下节与 `docs/10-web-https.md` |
+| 旧站回归 | 重新抓取旧站入口、app、js、BGM、图标并比对旧哈希 | **7/7 SAME**，记录在 `docs/evidence/old-site-regression.json` |
+| 线上部署 | GitHub Pages `workflow` 构建部署 | **成功**：Actions run `51922274117`（2026-12-26 08:33:15 UTC 完成）；线上地址 <https://zsf2196712353-ui.github.io/keke-xmas-web/> |
+| 线上静态比对 | 新站 7 个线上文件与本地 `web/` 逐字节 SHA-256 | **7/7 一致**；`audio/bgm.mp3` 6874511 B，SHA-256 `9e9a5829…c86cca` |
+| 线上浏览器验收 | `npm run test:web:live`（真实公网 HTTPS） | **2/2 视口 PASS**：iPhone 12 横屏 844×390 + 竖持 390×844（旋转 90°）；8 项 Dock、开场/跳过、祝福双名、BGM 播放/暂停恢复全通过；请求 external=0、failed=0、pageErrors=0。报告：`docs/evidence/web-live-verify.json`；截图：`docs/evidence/web-live-*.png` |
 
 ## 6. 已知边界（不藏）
 
@@ -90,3 +92,4 @@
 6. **设备性能**：极端低端机或后台标签页切回会触发自动流畅降档；帧率数字依设备而异，本报告不承诺固定 FPS。
 7. **BGM 授权**：公开站点继续使用参考仓库随附的 Ikson - Christmas，公开/商用前请自行确认音乐许可。
 8. **手机号/邮箱隐私**：仓库从干净目录初始化，不包含旧仓库历史、旧文档、APK/IPA、参考素材下载目录。
+9. **线上首次加载速度**：GitHub Pages 在当前网络的冷启动实测门页约 18 秒就绪、6.9 MB 的 BGM 首次整首下载约数分钟（因此线上验收给静态下载设了 10 分钟超时）；第二次命中 CDN 缓存后较快。它不是“秒开”站点，网络环境差时请耐心等门页加载完再点开始。

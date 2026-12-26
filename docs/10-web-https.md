@@ -62,7 +62,7 @@ web/
 ├─ manifest.webmanifest     # PWA 清单（应用名：可可老师的圣诞树）
 ├─ apple-touch-icon.png     # 180×180
 ├─ icon-512.png             # 512×512
-└─ build-info.json          # 文件名 / 哈希 / 字节数 / 构建时间
+└─ （构建摘要含文件名 / 哈希 / 字节数，打印在 `npm run build:web` 输出中）
 ```
 
 - **无外部 CDN**：字体、场景 JS 内联在 `app.html`；音频、图标、清单全部同源相对路径。线上验收会列出所有请求并断言 external 为空。
@@ -129,7 +129,7 @@ npm run test:web:live
 | 线上 404 | 检查 `web/` 是否被提交/被 Actions 正确上传，Pages 部署环境 `github-pages` 是否成功；根路径不要漏末尾 `/` |
 | 贺卡按钮无反应 | Web Share 在部分内置浏览器不可用时会退回 PNG 下载；若微信内置浏览器拦截下载，请点右上角用系统浏览器打开 |
 | 图标还是旧的 | 浏览器/PWA 会缓存主屏图标；重新添加到主屏或清站点缓存 |
-| `test:web:live` 报线上哈希不一致 | Pages 缓存未刷新或 Actions 尚未部署完；等待 1–2 分钟再跑，或检查 `web/build-info.json` 与 Actions 日志 |
+| `test:web:live` 报线上哈希不一致 | Pages 缓存未刷新或 Actions 尚未部署完；等待 1–2 分钟再跑，或检查 `web/` 各文件哈希与 Actions 日志 |
 | 旧站有没有被影响 | 旧站是另一个仓库 `old-web` 的独立 Pages 项目；本次不改旧仓库，并在最终报告用旧哈希复核旧站入口 |
 
 ## 9. 一键回退

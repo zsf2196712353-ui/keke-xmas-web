@@ -1,0 +1,372 @@
+{
+  "startedAt": "2026-12-26T08:40:05.495Z",
+  "liveBase": "https://zsf2196712353-ui.github.io/keke-xmas-web/",
+  "static": {
+    "index.html": {
+      "status": 200,
+      "contentType": "text/html; charset=utf-8",
+      "cacheControl": "max-age=600",
+      "bytes": 5891,
+      "sha256": "762adefa2aec30611a7e65b751dfea413323b4f9f8ebf1e9d33287e7d4d14847"
+    },
+    "app.html": {
+      "status": 200,
+      "contentType": "text/html; charset=utf-8",
+      "cacheControl": "max-age=600",
+      "bytes": 222797,
+      "sha256": "3fcdc53df40d24afad1766a8a1ba1d73b283be7e0696d879ba5f0bb86678e5e0"
+    },
+    "main.jsbundle": {
+      "status": 200,
+      "contentType": "application/octet-stream",
+      "cacheControl": "max-age=600",
+      "bytes": 759753,
+      "sha256": "1857007e9a7750df54c2eff1d206666e695cd647e41f1606bc3b4d90ee244be7"
+    },
+    "audio/bgm.mp3": {
+      "status": 200,
+      "contentType": "audio/mp3",
+      "cacheControl": "max-age=600",
+      "bytes": 6874511,
+      "sha256": "9e9a58297578a448d181f0a9e052bf8f456b09a70392bc16b546730cb4c86cca"
+    },
+    "manifest.webmanifest": {
+      "status": 200,
+      "contentType": "application/manifest+json; charset=utf-8",
+      "cacheControl": "max-age=600",
+      "bytes": 458,
+      "sha256": "efa75b3bc09cdf44e0adaca117d726757fef39c26aff0163df0af92205cc17f8"
+    },
+    "apple-touch-icon.png": {
+      "status": 200,
+      "contentType": "image/png",
+      "cacheControl": "max-age=600",
+      "bytes": 53296,
+      "sha256": "3b56ed8a53e88e8f990727d787d1337e4ea02141fdc5de1c954146271b37e2e4"
+    },
+    "icon-512.png": {
+      "status": 200,
+      "contentType": "image/png",
+      "cacheControl": "max-age=600",
+      "bytes": 355943,
+      "sha256": "db22ecb1199ac8e2790584d7c886136946baa1e81023e8a98f24c81fab804f45"
+    }
+  },
+  "browser": {
+    "viewport": "844x390",
+    "rotated": false,
+    "readyMs": 18338,
+    "buttonVisibleMs": 18338,
+    "initialPlayLog": 0,
+    "gate": {
+      "layout": {
+        "innerWidth": 844,
+        "innerHeight": 390,
+        "docScrollWidth": 844,
+        "bodyScrollWidth": 844,
+        "title": "可可老师的圣诞树",
+        "blessing": "Merry Christmas TO：亲爱的可可老师 · 徐可 ✦ 圣诞快乐呀！ ✦ 愿今夜的星光，都落在可可老师的肩旁； 愿这个冬天，温柔与好运都为你而来。 徐可，愿你眼里有光，心中有暖； 在每一个值得期待的日子里，平安喜乐。 祝眉目舒展，顺问冬安。 2026 · 十二月 Ikson · Christmas 为可可老师 · 徐可点亮",
+        "dockButtons": [
+          "星光：星光漂浮 / 聚拢成树",
+          "烟花：点亮一片薄荷色烟花",
+          "雪橇：鲁道夫拉着雪橇划过树顶",
+          "下雪：切换薄荷色暴风雪",
+          "许愿：写一句愿望，挂成树梢的星",
+          "相册：翻一张回忆，贴在树旁",
+          "贺卡：做一张可以保存的电子贺卡",
+          "设置：画质、粒子、配色与音乐"
+        ],
+        "canvas": {
+          "width": 970,
+          "height": 448
+        },
+        "cueText": "▶点击播放 BGM",
+        "dock": {
+          "left": 215,
+          "right": 629,
+          "top": 344.75,
+          "bottom": 401,
+          "width": 414,
+          "height": 56.25
+        },
+        "cue": {
+          "left": 10,
+          "right": 142.046875,
+          "top": 272,
+          "bottom": 312,
+          "width": 132.046875,
+          "height": 40
+        },
+        "enter": {
+          "left": 295.296875,
+          "right": 548.671875,
+          "top": 254.34375,
+          "bottom": 295.34375,
+          "width": 253.375,
+          "height": 41
+        },
+        "enterVisible": true,
+        "handHidden": true,
+        "status": "圣诞树已点亮",
+        "quality": "画质 · 均衡",
+        "safeVars": [
+          "0.00px",
+          "0.00px",
+          "0.00px",
+          "0.00px"
+        ]
+      },
+      "outer": {
+        "layout": "landscape",
+        "rotationDeg": 0,
+        "frameBox": {
+          "left": 0,
+          "top": 0,
+          "right": 844,
+          "bottom": 390,
+          "width": 844,
+          "height": 390
+        },
+        "logicalViewport": {
+          "width": 844,
+          "height": 390
+        },
+        "outerScroll": {
+          "width": 844,
+          "height": 390
+        }
+      }
+    },
+    "audioAfterCue": {
+      "paused": false,
+      "muted": false,
+      "volume": 0.65,
+      "loop": true,
+      "src": "https://zsf2196712353-ui.github.io/keke-xmas-web/audio/bgm.mp3",
+      "readyState": 3,
+      "currentTime": 0,
+      "cuePressed": "true",
+      "cueText": "♪BGM 播放中",
+      "playCalls": 1
+    },
+    "audioPausedByCue": {
+      "paused": true,
+      "cuePressed": "false"
+    },
+    "intro": {
+      "mode": "intro",
+      "audioPaused": false,
+      "audioMuted": false,
+      "cuePressed": "true",
+      "playCalls": 2,
+      "beatText": ""
+    },
+    "interactions": {
+      "star": true,
+      "fireworkToast": "✦ 点亮一片薄荷色烟花",
+      "sleigh": "雪橇 7.5s",
+      "snowPressed": "true",
+      "wish": "平安喜乐，得偿所愿",
+      "gallery": 8,
+      "gallerySelected": "薄荷星河 12 · 24",
+      "card": true,
+      "cardPreview": 1,
+      "settings": {
+        "title": "圣诞工坊",
+        "particle": true,
+        "gifts": true,
+        "colors": 5,
+        "volume": true,
+        "uploadBgm": true,
+        "hiddenHand": true
+      }
+    },
+    "resources": [
+      {
+        "name": "https://zsf2196712353-ui.github.io/keke-xmas-web/main.jsbundle",
+        "durationMs": 9059,
+        "transferBytes": 214656,
+        "decodedBytes": 759753
+      }
+    ],
+    "requests": {
+      "list": [
+        "https://zsf2196712353-ui.github.io/keke-xmas-web/index.html?live=1798274405495&viewport=iphone-12-landscape-844x390",
+        "https://zsf2196712353-ui.github.io/keke-xmas-web/app.html?embed=1&sa_top=0.00&sa_right=0.00&sa_bottom=0.00&sa_left=0.00",
+        "https://zsf2196712353-ui.github.io/keke-xmas-web/apple-touch-icon.png",
+        "https://zsf2196712353-ui.github.io/keke-xmas-web/main.jsbundle",
+        "blob:https://zsf2196712353-ui.github.io/810b89de-e5ef-406d-8163-a3f2e29828ec",
+        "https://zsf2196712353-ui.github.io/keke-xmas-web/audio/bgm.mp3",
+        "https://zsf2196712353-ui.github.io/keke-xmas-web/apple-touch-icon.png"
+      ],
+      "bad": [],
+      "failed": [],
+      "external": []
+    },
+    "pageErrors": [],
+    "consoleErrors": []
+  },
+  "portrait": {
+    "viewport": "390x844",
+    "rotated": true,
+    "readyMs": 7277,
+    "buttonVisibleMs": 7277,
+    "initialPlayLog": 0,
+    "gate": {
+      "layout": {
+        "innerWidth": 844,
+        "innerHeight": 390,
+        "docScrollWidth": 844,
+        "bodyScrollWidth": 844,
+        "title": "可可老师的圣诞树",
+        "blessing": "Merry Christmas TO：亲爱的可可老师 · 徐可 ✦ 圣诞快乐呀！ ✦ 愿今夜的星光，都落在可可老师的肩旁； 愿这个冬天，温柔与好运都为你而来。 徐可，愿你眼里有光，心中有暖； 在每一个值得期待的日子里，平安喜乐。 祝眉目舒展，顺问冬安。 2026 · 十二月 Ikson · Christmas 为可可老师 · 徐可点亮",
+        "dockButtons": [
+          "星光：星光漂浮 / 聚拢成树",
+          "烟花：点亮一片薄荷色烟花",
+          "雪橇：鲁道夫拉着雪橇划过树顶",
+          "下雪：切换薄荷色暴风雪",
+          "许愿：写一句愿望，挂成树梢的星",
+          "相册：翻一张回忆，贴在树旁",
+          "贺卡：做一张可以保存的电子贺卡",
+          "设置：画质、粒子、配色与音乐"
+        ],
+        "canvas": {
+          "width": 970,
+          "height": 448
+        },
+        "cueText": "▶点击播放 BGM",
+        "dock": {
+          "left": 215,
+          "right": 629,
+          "top": 344.75,
+          "bottom": 401,
+          "width": 414,
+          "height": 56.25
+        },
+        "cue": {
+          "left": 10,
+          "right": 142.046875,
+          "top": 272,
+          "bottom": 312,
+          "width": 132.046875,
+          "height": 40
+        },
+        "enter": {
+          "left": 295.296875,
+          "right": 548.671875,
+          "top": 254.34375,
+          "bottom": 295.34375,
+          "width": 253.375,
+          "height": 41
+        },
+        "enterVisible": true,
+        "handHidden": true,
+        "status": "圣诞树已点亮",
+        "quality": "画质 · 均衡",
+        "safeVars": [
+          "0.00px",
+          "0.00px",
+          "0.00px",
+          "0.00px"
+        ]
+      },
+      "outer": {
+        "layout": "rotated",
+        "rotationDeg": 90,
+        "frameBox": {
+          "left": 0,
+          "top": 0,
+          "right": 390,
+          "bottom": 844,
+          "width": 390,
+          "height": 844
+        },
+        "logicalViewport": {
+          "width": 844,
+          "height": 390
+        },
+        "outerScroll": {
+          "width": 390,
+          "height": 844
+        }
+      }
+    },
+    "audioAfterCue": {
+      "paused": false,
+      "muted": false,
+      "volume": 0.65,
+      "loop": true,
+      "src": "https://zsf2196712353-ui.github.io/keke-xmas-web/audio/bgm.mp3",
+      "readyState": 3,
+      "currentTime": 0,
+      "cuePressed": "true",
+      "cueText": "♪BGM 播放中",
+      "playCalls": 1
+    },
+    "audioPausedByCue": {
+      "paused": true,
+      "cuePressed": "false"
+    },
+    "intro": {
+      "mode": "intro",
+      "audioPaused": false,
+      "audioMuted": false,
+      "cuePressed": "true",
+      "playCalls": 2,
+      "beatText": ""
+    },
+    "interactions": {
+      "star": true,
+      "fireworkToast": "✦ 点亮一片薄荷色烟花",
+      "sleigh": "雪橇 7.6s",
+      "snowPressed": "true",
+      "wish": "平安喜乐，得偿所愿",
+      "gallery": 8,
+      "gallerySelected": "薄荷星河 12 · 24",
+      "card": true,
+      "cardPreview": 1,
+      "settings": {
+        "title": "圣诞工坊",
+        "particle": true,
+        "gifts": true,
+        "colors": 5,
+        "volume": true,
+        "uploadBgm": true,
+        "hiddenHand": true
+      }
+    },
+    "resources": [
+      {
+        "name": "https://zsf2196712353-ui.github.io/keke-xmas-web/main.jsbundle",
+        "durationMs": 4058,
+        "transferBytes": 214656,
+        "decodedBytes": 759753
+      }
+    ],
+    "requests": {
+      "list": [
+        "https://zsf2196712353-ui.github.io/keke-xmas-web/index.html?live=1798274405495&viewport=iphone-12-portrait-390x844",
+        "https://zsf2196712353-ui.github.io/keke-xmas-web/app.html?embed=1&sa_top=0.00&sa_right=0.00&sa_bottom=0.00&sa_left=0.00",
+        "https://zsf2196712353-ui.github.io/keke-xmas-web/main.jsbundle",
+        "https://zsf2196712353-ui.github.io/keke-xmas-web/apple-touch-icon.png",
+        "blob:https://zsf2196712353-ui.github.io/a98e0fbf-644a-4ff6-8da5-c36fd97b196c",
+        "https://zsf2196712353-ui.github.io/keke-xmas-web/audio/bgm.mp3",
+        "https://zsf2196712353-ui.github.io/keke-xmas-web/apple-touch-icon.png"
+      ],
+      "bad": [],
+      "failed": [],
+      "external": []
+    },
+    "pageErrors": [],
+    "consoleErrors": []
+  },
+  "errors": [],
+  "finishedAt": "2026-12-26T08:45:14.957Z",
+  "result": "pass",
+  "notes": [
+    "index.html 是轻量横版舞台壳，真实应用在 app.html（同源 iframe）；竖持物理屏时外层顺时针旋转 90°，iframe 内始终为横版逻辑视口。",
+    "横屏 844×390 与竖持 390×844 两个无头 Chromium iPhone 12 视口均实际加载线上 HTTPS 资源、播放 BGM 并点击全部 Dock 功能；这不是实体 iPhone/iOS Safari 实测。",
+    "网页版首屏不内联约 22MB 手势模型并隐藏手势按钮；其余交互与 App 共用同一份场景逻辑。",
+    "BGM 为独立 audio/bgm.mp3（Ikson - Christmas），SHA-256 与 App 内置 BGM 一致。"
+  ]
+}

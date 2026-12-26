@@ -1,0 +1,38 @@
+{
+  "checkedAt": "2026-12-26T08:50:13.518Z",
+  "oldRepo": "C:/Users/86187/Desktop/圣诞树",
+  "oldRepoHead": "d192f1b",
+  "liveBase": "old site (not part of this repository)",
+  "baselineFinishedAt": "2026-12-15T17:47:31.174Z",
+  "allSame": true,
+  "files": {
+    "index.html": {
+      "bytes": 5867,
+      "sha256": "7f74cbb58d5ec7d1b0e4f5223d2dd9ca706773535462ca2f0d9606e081ac9f00"
+    },
+    "app.html": {
+      "bytes": 222746,
+      "sha256": "f36cde47e4652c930135564c8eaf4441051ee14d539c19b896db64454f227c2e"
+    },
+    "main.jsbundle": {
+      "bytes": 753822,
+      "sha256": "fa725129ac46a3d5631a8f6bb4bede56f62393c7e439164eab956c06966c7447"
+    },
+    "audio/bgm.mp3": {
+      "bytes": 6874511,
+      "sha256": "9e9a58297578a448d181f0a9e052bf8f456b09a70392bc16b546730cb4c86cca"
+    },
+    "manifest.webmanifest": {
+      "bytes": 446,
+      "sha256": "bccdc145426624dc000df4858e847ac17f0e3ce30aa3a03fe970c047a154ddfe"
+    },
+    "apple-touch-icon.png": {
+      "bytes": 57024,
+      "sha256": "a8ea869b9c2ef566d203e38bfa86158618921f68168dd275b3c8f005e1180e29"
+    },
+    "icon-512.png": {
+      "bytes": 377570,
+      "sha256": "4e1effb99925bd6e368b845dda505855751cf8f4961971cfc6b08d9a9c599187"
+    }
+  }
+}

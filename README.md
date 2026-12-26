@@ -124,7 +124,8 @@ python tools/make-web-icons.py
 - 本地设置、愿望、相册照片、贺卡都只在浏览器本机存储/生成；没有后端，也不会上传照片。清理浏览器站点数据会清空本机愿望和自定义相册。
 - 贺卡 / 分享使用浏览器能力（Web Share 或下载 PNG）；不同手机浏览器对文件下载的位置由系统决定。
 - BGM 加载需要网络；离线包 `app/assets/scene/offline.html` 可用于单文件离线演示，线上公开站点走 `web/audio/bgm.mp3`。
-- 线上页首次加载后，场景 JS 约 0.76 MB（gzip 后约 0.21 MB，BGM 约 6.9 MB）；手机首次加载依赖当前网络，加载完成后的动画帧率随设备性能自动在流程 / 均衡 / 高清间降档。
+- 线上页的场景 JS 约 0.76 MB（gzip 后约 0.21 MB），BGM 约 6.9 MB；手机首次加载依赖当前网络。本项目实测从当前网络首次打开 GitHub Pages 时，门页约 18 秒就绪、BGM 整首完成下载约需数分钟，第二次命中 CDN 缓存后明显更快；动画帧率随设备性能自动在流程 / 均衡 / 高清间降档。
+- 本仓库为 Web-only；线上验收看 [docs/evidence/web-live-verify.json](docs/evidence/web-live-verify.json)，旧站回归看 [docs/evidence/old-site-regression.json](docs/evidence/old-site-regression.json)。
 
 ## 许可与来源
 
