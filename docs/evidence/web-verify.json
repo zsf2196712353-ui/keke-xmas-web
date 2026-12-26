@@ -1,6 +1,6 @@
 {
-  "startedAt": "2026-12-26T09:08:08.280Z",
-  "baseUrl": "http://127.0.0.1:54489/",
+  "startedAt": "2026-12-26T10:01:28.423Z",
+  "baseUrl": "http://127.0.0.1:64150/",
   "static": {
     "index.html": {
       "status": 200,
@@ -60,13 +60,13 @@
           "items": {
             "#enterBtn": {
               "x": 206.8125,
-              "y": 239.72560119628906,
+              "y": 239.66073608398438,
               "left": 206.8125,
               "right": 460.1875,
-              "top": 239.72560119628906,
-              "bottom": 280.7255859375,
+              "top": 239.66073608398438,
+              "bottom": 280.6607360839844,
               "width": 253.375,
-              "height": 40.99998474121094,
+              "height": 41,
               "visible": true
             },
             "#webMusicBtn": {
@@ -326,17 +326,17 @@
       },
       "countdown": {
         "before": {
-          "longText": "距离圣诞 363 天 06:51:45",
+          "longText": "距离圣诞 363 天 05:58:20",
           "shortText": "圣诞 363 天",
-          "title": "距离下一个圣诞还有 363 天 06:51:45",
+          "title": "距离下一个圣诞还有 363 天 05:58:20",
           "longDisplay": "none",
           "shortDisplay": "block",
           "chipVisible": true
         },
         "after": {
-          "longText": "距离圣诞 363 天 06:51:43",
+          "longText": "距离圣诞 363 天 05:58:18",
           "shortText": "圣诞 363 天",
-          "title": "距离下一个圣诞还有 363 天 06:51:43",
+          "title": "距离下一个圣诞还有 363 天 05:58:18",
           "longDisplay": "none",
           "shortDisplay": "block",
           "chipVisible": true
@@ -396,11 +396,11 @@
           "items": {
             "#enterBtn": {
               "x": 295.296875,
-              "y": 254.4285888671875,
+              "y": 254.34375,
               "left": 295.296875,
               "right": 548.671875,
-              "top": 254.4285888671875,
-              "bottom": 295.4285888671875,
+              "top": 254.34375,
+              "bottom": 295.34375,
               "width": 253.375,
               "height": 41,
               "visible": true
@@ -633,14 +633,14 @@
         "muted": false,
         "volume": 0.65,
         "loop": true,
-        "src": "http://127.0.0.1:54489/audio/bgm.mp3",
+        "src": "http://127.0.0.1:64150/audio/bgm.mp3",
         "cuePressed": "true",
         "cueText": "♪BGM 播放中",
         "cueClass": "playing",
         "playLog": [
           {
-            "t": 2710.3000000715256,
-            "src": "http://127.0.0.1:54489/audio/bgm.mp3",
+            "t": 4750.100000023842,
+            "src": "http://127.0.0.1:64150/audio/bgm.mp3",
             "muted": false,
             "volume": 0.65,
             "loop": true
@@ -685,17 +685,17 @@
       },
       "countdown": {
         "before": {
-          "longText": "距离圣诞 363 天 06:51:32",
+          "longText": "距离圣诞 363 天 05:57:59",
           "shortText": "圣诞 363 天",
-          "title": "距离下一个圣诞还有 363 天 06:51:32",
+          "title": "距离下一个圣诞还有 363 天 05:57:59",
           "longDisplay": "none",
           "shortDisplay": "block",
           "chipVisible": true
         },
         "after": {
-          "longText": "距离圣诞 363 天 06:51:30",
+          "longText": "距离圣诞 363 天 05:57:57",
           "shortText": "圣诞 363 天",
-          "title": "距离下一个圣诞还有 363 天 06:51:30",
+          "title": "距离下一个圣诞还有 363 天 05:57:57",
           "longDisplay": "none",
           "shortDisplay": "block",
           "chipVisible": true
@@ -706,7 +706,7 @@
         "starOn": "true",
         "starOff": "false",
         "fireworkToast": "✦ 点亮一片薄荷色烟花",
-        "sleigh": "雪橇 7.8s",
+        "sleigh": "雪橇 7.6s",
         "sleighPressed": null,
         "snowPressed": "true",
         "snowToast": "❄ 雪下大了，今夜是薄荷色暴风雪",
@@ -755,11 +755,11 @@
           "items": {
             "#enterBtn": {
               "x": 339.296875,
-              "y": 277.92303466796875,
+              "y": 277.921875,
               "left": 339.296875,
               "right": 592.671875,
-              "top": 277.92303466796875,
-              "bottom": 318.92303466796875,
+              "top": 277.921875,
+              "bottom": 318.921875,
               "width": 253.375,
               "height": 41,
               "visible": true
@@ -1021,17 +1021,17 @@
       },
       "countdown": {
         "before": {
-          "longText": "距离圣诞 363 天 06:51:20",
+          "longText": "距离圣诞 363 天 05:57:38",
           "shortText": "圣诞 363 天",
-          "title": "距离下一个圣诞还有 363 天 06:51:20",
+          "title": "距离下一个圣诞还有 363 天 05:57:38",
           "longDisplay": "none",
           "shortDisplay": "block",
           "chipVisible": true
         },
         "after": {
-          "longText": "距离圣诞 363 天 06:51:18",
+          "longText": "距离圣诞 363 天 05:57:36",
           "shortText": "圣诞 363 天",
-          "title": "距离下一个圣诞还有 363 天 06:51:18",
+          "title": "距离下一个圣诞还有 363 天 05:57:36",
           "longDisplay": "none",
           "shortDisplay": "block",
           "chipVisible": true
@@ -1042,7 +1042,7 @@
         "starOn": "true",
         "starOff": "false",
         "fireworkToast": "✦ 点亮一片薄荷色烟花",
-        "sleigh": "雪橇 7.7s",
+        "sleigh": "雪橇 7.4s",
         "sleighPressed": null,
         "snowPressed": "true",
         "snowToast": "❄ 雪下大了，今夜是薄荷色暴风雪",
@@ -1357,17 +1357,17 @@
       },
       "countdown": {
         "before": {
-          "longText": "距离圣诞 363 天 06:51:05",
+          "longText": "距离圣诞 363 天 05:57:16",
           "shortText": "圣诞 363 天",
-          "title": "距离下一个圣诞还有 363 天 06:51:05",
+          "title": "距离下一个圣诞还有 363 天 05:57:16",
           "longDisplay": "none",
           "shortDisplay": "block",
           "chipVisible": true
         },
         "after": {
-          "longText": "距离圣诞 363 天 06:51:03",
+          "longText": "距离圣诞 363 天 05:57:14",
           "shortText": "圣诞 363 天",
-          "title": "距离下一个圣诞还有 363 天 06:51:03",
+          "title": "距离下一个圣诞还有 363 天 05:57:14",
           "longDisplay": "none",
           "shortDisplay": "block",
           "chipVisible": true
@@ -1428,6 +1428,6 @@
       "./icon-512.png"
     ]
   },
-  "finishedAt": "2026-12-26T09:09:01.865Z",
+  "finishedAt": "2026-12-26T10:02:55.091Z",
   "result": "pass"
 }

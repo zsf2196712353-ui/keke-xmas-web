@@ -1,5 +1,5 @@
 {
-  "startedAt": "2026-12-26T08:40:05.495Z",
+  "startedAt": "2026-12-26T10:03:01.374Z",
   "liveBase": "https://zsf2196712353-ui.github.io/keke-xmas-web/",
   "static": {
     "index.html": {
@@ -55,8 +55,8 @@
   "browser": {
     "viewport": "844x390",
     "rotated": false,
-    "readyMs": 18338,
-    "buttonVisibleMs": 18338,
+    "readyMs": 14753,
+    "buttonVisibleMs": 14753,
     "initialPlayLog": 0,
     "gate": {
       "layout": {
@@ -161,6 +161,25 @@
       "playCalls": 2,
       "beatText": ""
     },
+    "countdown": {
+      "before": {
+        "longText": "距离圣诞 363 天 05:51:28",
+        "shortText": "圣诞 363 天",
+        "title": "距离下一个圣诞还有 363 天 05:51:28",
+        "longDisplay": "none",
+        "shortDisplay": "block",
+        "chipVisible": true
+      },
+      "after": {
+        "longText": "距离圣诞 363 天 05:51:26",
+        "shortText": "圣诞 363 天",
+        "title": "距离下一个圣诞还有 363 天 05:51:26",
+        "longDisplay": "none",
+        "shortDisplay": "block",
+        "chipVisible": true
+      },
+      "secondsElapsed": 2
+    },
     "interactions": {
       "star": true,
       "fireworkToast": "✦ 点亮一片薄荷色烟花",
@@ -184,18 +203,18 @@
     "resources": [
       {
         "name": "https://zsf2196712353-ui.github.io/keke-xmas-web/main.jsbundle",
-        "durationMs": 9059,
+        "durationMs": 8878,
         "transferBytes": 214656,
         "decodedBytes": 759753
       }
     ],
     "requests": {
       "list": [
-        "https://zsf2196712353-ui.github.io/keke-xmas-web/index.html?live=1798274405495&viewport=iphone-12-landscape-844x390",
+        "https://zsf2196712353-ui.github.io/keke-xmas-web/index.html?live=1798279381373&viewport=iphone-12-landscape-844x390",
         "https://zsf2196712353-ui.github.io/keke-xmas-web/app.html?embed=1&sa_top=0.00&sa_right=0.00&sa_bottom=0.00&sa_left=0.00",
         "https://zsf2196712353-ui.github.io/keke-xmas-web/apple-touch-icon.png",
         "https://zsf2196712353-ui.github.io/keke-xmas-web/main.jsbundle",
-        "blob:https://zsf2196712353-ui.github.io/810b89de-e5ef-406d-8163-a3f2e29828ec",
+        "blob:https://zsf2196712353-ui.github.io/90153359-3219-4183-b9e8-7e56fc347d9a",
         "https://zsf2196712353-ui.github.io/keke-xmas-web/audio/bgm.mp3",
         "https://zsf2196712353-ui.github.io/keke-xmas-web/apple-touch-icon.png"
       ],
@@ -209,8 +228,8 @@
   "portrait": {
     "viewport": "390x844",
     "rotated": true,
-    "readyMs": 7277,
-    "buttonVisibleMs": 7277,
+    "readyMs": 4558,
+    "buttonVisibleMs": 4558,
     "initialPlayLog": 0,
     "gate": {
       "layout": {
@@ -297,7 +316,7 @@
       "volume": 0.65,
       "loop": true,
       "src": "https://zsf2196712353-ui.github.io/keke-xmas-web/audio/bgm.mp3",
-      "readyState": 3,
+      "readyState": 4,
       "currentTime": 0,
       "cuePressed": "true",
       "cueText": "♪BGM 播放中",
@@ -315,10 +334,29 @@
       "playCalls": 2,
       "beatText": ""
     },
+    "countdown": {
+      "before": {
+        "longText": "距离圣诞 363 天 05:51:03",
+        "shortText": "圣诞 363 天",
+        "title": "距离下一个圣诞还有 363 天 05:51:03",
+        "longDisplay": "none",
+        "shortDisplay": "block",
+        "chipVisible": true
+      },
+      "after": {
+        "longText": "距离圣诞 363 天 05:51:01",
+        "shortText": "圣诞 363 天",
+        "title": "距离下一个圣诞还有 363 天 05:51:01",
+        "longDisplay": "none",
+        "shortDisplay": "block",
+        "chipVisible": true
+      },
+      "secondsElapsed": 2
+    },
     "interactions": {
       "star": true,
       "fireworkToast": "✦ 点亮一片薄荷色烟花",
-      "sleigh": "雪橇 7.6s",
+      "sleigh": "雪橇 7.5s",
       "snowPressed": "true",
       "wish": "平安喜乐，得偿所愿",
       "gallery": 8,
@@ -338,18 +376,18 @@
     "resources": [
       {
         "name": "https://zsf2196712353-ui.github.io/keke-xmas-web/main.jsbundle",
-        "durationMs": 4058,
+        "durationMs": 389,
         "transferBytes": 214656,
         "decodedBytes": 759753
       }
     ],
     "requests": {
       "list": [
-        "https://zsf2196712353-ui.github.io/keke-xmas-web/index.html?live=1798274405495&viewport=iphone-12-portrait-390x844",
+        "https://zsf2196712353-ui.github.io/keke-xmas-web/index.html?live=1798279381373&viewport=iphone-12-portrait-390x844",
         "https://zsf2196712353-ui.github.io/keke-xmas-web/app.html?embed=1&sa_top=0.00&sa_right=0.00&sa_bottom=0.00&sa_left=0.00",
         "https://zsf2196712353-ui.github.io/keke-xmas-web/main.jsbundle",
+        "blob:https://zsf2196712353-ui.github.io/813188f4-95ae-41f8-8ca5-8de4ebe3bf73",
         "https://zsf2196712353-ui.github.io/keke-xmas-web/apple-touch-icon.png",
-        "blob:https://zsf2196712353-ui.github.io/a98e0fbf-644a-4ff6-8da5-c36fd97b196c",
         "https://zsf2196712353-ui.github.io/keke-xmas-web/audio/bgm.mp3",
         "https://zsf2196712353-ui.github.io/keke-xmas-web/apple-touch-icon.png"
       ],
@@ -361,7 +399,7 @@
     "consoleErrors": []
   },
   "errors": [],
-  "finishedAt": "2026-12-26T08:45:14.957Z",
+  "finishedAt": "2026-12-26T10:09:12.067Z",
   "result": "pass",
   "notes": [
     "index.html 是轻量横版舞台壳，真实应用在 app.html（同源 iframe）；竖持物理屏时外层顺时针旋转 90°，iframe 内始终为横版逻辑视口。",

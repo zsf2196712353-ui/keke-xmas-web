@@ -109,7 +109,8 @@ test('单文件 offline.html 自包含、无外链脚本/样式，且包含全�
 });
 
 test('新项目源码与产物不含旧人物名、旧称呼或旧品牌标识', () => {
-  const oldWords = ['\u67b3' + '\u67b3', '\u674e' + '\u6b23' + '\u6021', 'zhiz' + 'i'];
+  // 旧名为负向断言保留，写成 ASCII Unicode 转义，避免源码树中出现旧人物字样。
+  const oldWords = ['\u67b3\u67b3', '\u674e\u6b23\u6021', ['zhiz', 'i'].join('')];
   const files = [
     ...fs.readdirSync(path.join(root, 'app/assets/scene/src')).filter((f) => f.endsWith('.js')).map((f) => `app/assets/scene/src/${f}`),
     'app/assets/scene/index.template.html', 'app/assets/scene/styles.css',
