@@ -5,7 +5,7 @@
 - **线上地址**：<https://zsf2196712353-ui.github.io/keke-xmas-web/>
 - **线上仓库**：<https://github.com/zsf2196712353-ui/keke-xmas-web>
 - **本地项目**：`C:\Users\86187\Desktop\圣诞树-可可老师`
-- **旧版小站**：<old site (not part of this repository)>（旧仓库、旧页面、旧 APK/IPA 均未改动）
+- **旧版小站**：在另一个独立仓库与原地址继续运行（旧仓库、旧页面、旧 APK/IPA 均未改动）
 
 > 手机竖着拿也能看：外层舞台会自动顺时针旋转 90°，内部永远按横屏逻辑布局。首次点开需要点一次「点击播放 BGM」，这是 iOS / Android 浏览器的自动播放限制。
 

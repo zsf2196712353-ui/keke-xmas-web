@@ -9,7 +9,7 @@
 | 仓库名 / 网址路径 | `keke-xmas-web` |
 | Pages 方式 | GitHub Actions → `actions/deploy-pages@v4`（Pages Source 选 **GitHub Actions**） |
 | 证书 | GitHub Pages 自动签发/续期的 Let's Encrypt 证书，`https://` 强制跳转 |
-| 旧站 | <old site (not part of this repository)>，不在本仓库，不触发本仓库部署 |
+| 旧站 | 另一个独立仓库的 GitHub Pages 站点，不在本仓库，不触发本仓库部署 |
 
 ## 2. 为什么是「HTTPS」
 
@@ -106,7 +106,7 @@ git push origin main
 npm run test:web:live
 ```
 
-不要改动或强推旧仓库 `old-web`；本仓库的远程地址应指向 `keke-xmas-web`。
+不要改动或强推旧仓库；本仓库的远程地址应指向 `keke-xmas-web`。
 
 ## 7. 如何修改内容
 
@@ -123,14 +123,14 @@ npm run test:web:live
 
 | 现象 | 原因 / 处理 |
 |---|---|
-| 线上打开仍显示旧人物名 | 先确认访问的是 `/keke-xmas-web/` 而非旧 `/old-web/`；再看 Actions 最新运行是否成功、Pages Source 是否为 GitHub Actions；然后重跑 `npm run test:web:live`（报告会核对哈希） |
+| 线上打开仍显示旧人物名 | 先确认访问的是 `/keke-xmas-web/` 而非旧站点路径；再看 Actions 最新运行是否成功、Pages Source 是否为 GitHub Actions；然后重跑 `npm run test:web:live`（报告会核对哈希） |
 | 点开后没有声音 | iOS/Android 要求用户手势；点门页或左下方「点击播放 BGM」按钮。若仍无声，检查媒体音量/静音开关/浏览器站点声音权限 |
 | 竖着拿手机画面横过来 | 这是设计行为：外层转 90° 保持横版全功能；把手机横过来则恢复普通横屏 |
 | 线上 404 | 检查 `web/` 是否被提交/被 Actions 正确上传，Pages 部署环境 `github-pages` 是否成功；根路径不要漏末尾 `/` |
 | 贺卡按钮无反应 | Web Share 在部分内置浏览器不可用时会退回 PNG 下载；若微信内置浏览器拦截下载，请点右上角用系统浏览器打开 |
 | 图标还是旧的 | 浏览器/PWA 会缓存主屏图标；重新添加到主屏或清站点缓存 |
 | `test:web:live` 报线上哈希不一致 | Pages 缓存未刷新或 Actions 尚未部署完；等待 1–2 分钟再跑，或检查 `web/` 各文件哈希与 Actions 日志 |
-| 旧站有没有被影响 | 旧站是另一个仓库 `old-web` 的独立 Pages 项目；本次不改旧仓库，并在最终报告用旧哈希复核旧站入口 |
+| 旧站有没有被影响 | 旧站是另一个独立仓库的 Pages 项目；本次不改旧仓库，并在最终报告用旧哈希复核旧站入口 |
 
 ## 9. 一键回退
 
