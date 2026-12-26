@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#020b09">
+  <meta name="color-scheme" content="dark">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="description" content="送给可可老师（徐可）的薄荷色粒子圣诞树：一封会发光、会下雪、会放烟花的圣诞祝福。">
+  <title>可可老师的圣诞树 · Merry Christmas</title>
+  <!--INLINE_STYLE-->
+</head>
+<body>
+  <div id="app" data-mode="gate" data-star="0">
+    <canvas id="scene" aria-label="可拖动、可缩放的薄荷绿 3D 粒子圣诞树"></canvas>
+    <div class="vignette" aria-hidden="true"></div>
+    <div class="grain" aria-hidden="true"></div>
+    <div id="ui">
+      <header id="topbar">
+        <div class="brand" aria-label="可可老师的圣诞树">
+          <span class="brand-mark">✦</span>
+          <div class="brand-text"><strong>可可老师的圣诞树</strong><small>FOR 可可老师 · 徐可</small></div>
+        </div>
+        <div id="statusChip" class="status-chip" title="当前场景"><i></i><span id="statusText">星尘聚拢中</span></div>
+        <div class="top-actions">
+          <span id="countdownChip" class="countdown-chip" title="距离下一个圣诞"><span class="cd-ico">✦</span><span id="countdownLong">距离圣诞 -- 天</span><span id="countdownShort">圣诞 -- 天</span></span>
+          <button id="qualityBtn" class="chip-btn quality-btn" type="button" title="切换画质（流畅 / 均衡 / 高清）">画质 · 均衡</button>
+          <button id="musicBtn" class="chip-btn music-btn paused" type="button" title="播放 / 暂停背景音乐（M）" aria-label="播放或暂停背景音乐">
+            <span class="music-note">♪</span><span id="musicLabel">点击开启 BGM</span>
+            <span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+          </button>
+          <button id="handBtn" class="icon-btn hand-btn" type="button" title="摄像头手势互动（H）：张开 / 捏合 / 悬停 / 握拳" aria-label="开启或关闭摄像头手势互动" aria-pressed="false">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 11V6a2 2 0 00-4 0v5M14 10V4a2 2 0 00-4 0v6M10 10.5V6a2 2 0 00-4 0v8M18 8a2 2 0 114 0v6a8 8 0 01-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 012.83-2.82L7 15"/></svg>
+          </button>
+          <button id="settingsQuick" class="icon-btn" type="button" title="设置" aria-label="打开设置">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2l1.3 3.1 3.3-.6.4 3.4 3.1 1.3-2 2.8 2 2.8-3.1 1.3-.4 3.4-3.3-.6L12 22l-1.3-3.1-3.3.6-.4-3.4L3.9 14.8l2-2.8-2-2.8 3.1-1.3.4-3.4 3.3.6z"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <section id="gate" aria-label="入场">
+        <div class="gate-halo" aria-hidden="true"></div>
+        <div class="gate-inner">
+          <p class="eyebrow"><span></span>A GIFT FOR YOU · 2026<span></span></p>
+          <div class="gate-star" aria-hidden="true">✦</div>
+          <h1>可可老师的<span>圣诞树</span></h1>
+          <p class="gate-to">TO：亲爱的可可老师 · 徐可</p>
+          <p class="gate-line">把一整条薄荷色的星河，折成一棵只属于你的圣诞树。</p>
+          <button id="enterBtn" type="button"><span class="gift-ico" aria-hidden="true">🎁</span><span>点击任意处，拆开这份礼物</span><i aria-hidden="true">→</i></button>
+          <div class="gate-tips"><span>建议横屏</span><i></i><span>请开启声音</span><i></i><span>触摸星空</span></div>
+        </div>
+        <p class="gate-foot">Made with code &amp; stardust · 2026</p>
+      </section>
+
+      <div id="cinema" aria-hidden="true">
+        <div class="cine-bar top"></div><div class="cine-bar bottom"></div>
+      </div>
+      <div id="introCaption" aria-live="polite">
+        <span id="introStepNo">01</span>
+        <div class="intro-copy"><b id="introStepName">星种</b><small id="introStepDesc">一点星种，在冬夜里睁开了眼</small></div>
+        <div id="introProgress"><i id="introProgressFill"></i></div>
+      </div>
+      <button id="skipBtn" type="button">跳过开场 <span>→</span></button>
+
+      <aside id="codePanel" aria-label="代码诗">
+        <div class="code-head"><span class="win-dots"><i></i><i></i><i></i></span><span class="code-file">christmas_eve.js</span><span class="code-lang">for 可可老师</span></div>
+        <div id="codeLines" aria-hidden="true"></div>
+        <div class="code-cursor" aria-hidden="true">▍</div>
+      </aside>
+
+      <section id="blessing" aria-label="给可可老师和徐可的圣诞祝福">
+        <p class="bless-en">Merry Christmas</p>
+        <div class="bless-to" id="blessTo"></div>
+        <div class="bless-greet" id="blessGreet"></div>
+        <div class="bless-verse" id="blessVerse"></div>
+        <p class="bless-closing" id="blessClosing">祝眉目舒展，顺问冬安。</p>
+        <div class="bless-foot"><span>2026 · 十二月</span><i></i><span>Ikson · Christmas</span><i></i><span>为徐可点亮</span></div>
+      </section>
+
+      <nav id="dock" aria-label="圣诞树互动"></nav>
+      <div id="hints" aria-hidden="true">
+        <span><i>↻</i> 拖动环绕</span><i></i><span><i>⌕</i> 双指缩放</span><i></i><span><i>✦</i> 点击夜空放烟花</span><i></i><span><i>◉</i> 长按蓄力 · 松手星爆</span>
+      </div>
+      <div id="chargeRing" aria-hidden="true"><i></i><b>松手</b></div>
+      <div id="panel" class="hidden" role="dialog" aria-modal="false" aria-label="互动面板"></div>
+      <div id="toast" role="status" aria-live="polite"></div>
+      <div id="wishFloat" aria-hidden="true"></div>
+      <div id="handHud" class="hand-hud hidden" data-state="idle" aria-live="polite">
+        <div class="hand-preview">
+          <video id="handVideo" playsinline muted aria-hidden="true"></video>
+          <canvas id="handOverlay" width="320" height="180" aria-hidden="true"></canvas>
+          <span id="handGesture">等待手势</span>
+        </div>
+        <div class="hand-copy">
+          <b>手势互动 · 摄像头只在本地识别</b>
+          <p id="handHint">把手放进镜头里：张开五指，星尘会为你散开。</p>
+          <p class="hand-keys">张开 / 轻捏 → 星尘散开 · 握拳移动 → 悬停星光 / 相册停留 0.9 秒选照片 · 握拳 1 秒 → 下雪</p>
+        </div>
+        <button id="handClose" type="button" aria-label="关闭手势互动">×</button>
+      </div>
+      <div id="handCursor" class="hand-cursor" aria-hidden="true"><i></i><span>悬停星光</span></div>
+      <div id="loading" role="status"><span class="loader-star">✦</span><span>正在点亮星光…</span></div>
+    </div>
+  </div>
+  <noscript><div class="noscript">这份礼物需要开启 JavaScript 才能点亮圣诞树。</div></noscript>
+  <!--INLINE_SCRIPT-->
+</body>
+</html>

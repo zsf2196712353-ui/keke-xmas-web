@@ -1,0 +1,1357 @@
+{
+  "startedAt": "2026-12-26T08:22:28.032Z",
+  "baseUrl": "http://127.0.0.1:56514/",
+  "static": {
+    "index.html": {
+      "status": 200,
+      "contentType": "text/html; charset=utf-8",
+      "bytes": 5891,
+      "sha256": "762adefa2aec30611a7e65b751dfea413323b4f9f8ebf1e9d33287e7d4d14847"
+    },
+    "app.html": {
+      "status": 200,
+      "contentType": "text/html; charset=utf-8",
+      "bytes": 222797,
+      "sha256": "3fcdc53df40d24afad1766a8a1ba1d73b283be7e0696d879ba5f0bb86678e5e0"
+    },
+    "main.jsbundle": {
+      "status": 200,
+      "contentType": "text/javascript; charset=utf-8",
+      "bytes": 759753,
+      "sha256": "1857007e9a7750df54c2eff1d206666e695cd647e41f1606bc3b4d90ee244be7"
+    },
+    "audio/bgm.mp3": {
+      "status": 200,
+      "contentType": "audio/mpeg",
+      "bytes": 6874511,
+      "sha256": "9e9a58297578a448d181f0a9e052bf8f456b09a70392bc16b546730cb4c86cca"
+    },
+    "manifest.webmanifest": {
+      "status": 200,
+      "contentType": "application/manifest+json; charset=utf-8",
+      "bytes": 458,
+      "sha256": "efa75b3bc09cdf44e0adaca117d726757fef39c26aff0163df0af92205cc17f8"
+    },
+    "apple-touch-icon.png": {
+      "status": 200,
+      "contentType": "image/png",
+      "bytes": 53296,
+      "sha256": "3b56ed8a53e88e8f990727d787d1337e4ea02141fdc5de1c954146271b37e2e4"
+    },
+    "icon-512.png": {
+      "status": 200,
+      "contentType": "image/png",
+      "bytes": 355943,
+      "sha256": "db22ecb1199ac8e2790584d7c886136946baa1e81023e8a98f24c81fab804f45"
+    }
+  },
+  "browsers": {
+    "iphone-se-landscape-667x375": {
+      "viewport": "667x375",
+      "rotated": false,
+      "initialPlayLog": 0,
+      "layouts": {
+        "gate": {
+          "phase": "gate",
+          "innerWidth": 667,
+          "innerHeight": 375,
+          "docScrollWidth": 667,
+          "bodyScrollWidth": 667,
+          "items": {
+            "#enterBtn": {
+              "x": 206.8125,
+              "y": 239.640625,
+              "left": 206.8125,
+              "right": 460.1875,
+              "top": 239.640625,
+              "bottom": 280.640625,
+              "width": 253.375,
+              "height": 41,
+              "visible": true
+            },
+            "#webMusicBtn": {
+              "x": 10,
+              "y": 257,
+              "left": 10,
+              "right": 142.046875,
+              "top": 257,
+              "bottom": 297,
+              "width": 132.046875,
+              "height": 40,
+              "visible": true
+            }
+          }
+        },
+        "intro": {
+          "phase": "intro",
+          "innerWidth": 667,
+          "innerHeight": 375,
+          "docScrollWidth": 667,
+          "bodyScrollWidth": 667,
+          "items": {
+            "#webMusicBtn": {
+              "x": 10,
+              "y": 257,
+              "left": 10,
+              "right": 130.609375,
+              "top": 257,
+              "bottom": 297,
+              "width": 120.609375,
+              "height": 40,
+              "visible": true
+            },
+            "#skipBtn": {
+              "x": 569.1875,
+              "y": 331,
+              "left": 569.1875,
+              "right": 651,
+              "top": 331,
+              "bottom": 361,
+              "width": 81.8125,
+              "height": 30,
+              "visible": true
+            }
+          }
+        },
+        "stage": {
+          "phase": "stage",
+          "innerWidth": 667,
+          "innerHeight": 375,
+          "docScrollWidth": 667,
+          "bodyScrollWidth": 667,
+          "items": {
+            "#dock": {
+              "x": 126.5,
+              "y": 311.75,
+              "left": 126.5,
+              "right": 540.5,
+              "top": 311.75,
+              "bottom": 368,
+              "width": 414,
+              "height": 56.25,
+              "visible": true
+            },
+            "#webMusicBtn": {
+              "x": 10,
+              "y": 257,
+              "left": 10,
+              "right": 130.609375,
+              "top": 257,
+              "bottom": 297,
+              "width": 120.609375,
+              "height": 40,
+              "visible": true
+            },
+            ".brand": {
+              "x": 16,
+              "y": 12.953125,
+              "left": 16,
+              "right": 166.375,
+              "top": 12.953125,
+              "bottom": 39.03125,
+              "width": 150.375,
+              "height": 26.078125,
+              "visible": true
+            },
+            "#qualityBtn": {
+              "x": 471.5,
+              "y": 11,
+              "left": 471.5,
+              "right": 550,
+              "top": 11,
+              "bottom": 41,
+              "width": 78.5,
+              "height": 30,
+              "visible": true
+            },
+            "#musicBtn": {
+              "x": 557,
+              "y": 11,
+              "left": 557,
+              "right": 614,
+              "top": 11,
+              "bottom": 41,
+              "width": 57,
+              "height": 30,
+              "visible": true
+            },
+            "#settingsQuick": {
+              "x": 621,
+              "y": 11,
+              "left": 621,
+              "right": 651,
+              "top": 11,
+              "bottom": 41,
+              "width": 30,
+              "height": 30,
+              "visible": true
+            },
+            "#blessing": {
+              "x": 378.203125,
+              "y": 85.14749908447266,
+              "left": 378.203125,
+              "right": 645,
+              "top": 85.14749908447266,
+              "bottom": 267.13187408447266,
+              "width": 266.796875,
+              "height": 181.984375,
+              "visible": true
+            }
+          }
+        }
+      },
+      "outer": {
+        "gate": {
+          "layout": "landscape",
+          "rotationDeg": 0,
+          "frameBox": {
+            "left": 0,
+            "top": 0,
+            "right": 667,
+            "bottom": 375,
+            "width": 667,
+            "height": 375
+          },
+          "stageBox": {
+            "left": 0,
+            "top": 0,
+            "right": 667,
+            "bottom": 375,
+            "width": 667,
+            "height": 375
+          },
+          "logicalViewport": {
+            "width": 667,
+            "height": 375
+          },
+          "safeVars": [
+            "0.00px",
+            "0.00px",
+            "0.00px",
+            "0.00px"
+          ]
+        },
+        "intro": {
+          "layout": "landscape",
+          "rotationDeg": 0,
+          "frameBox": {
+            "left": 0,
+            "top": 0,
+            "right": 667,
+            "bottom": 375,
+            "width": 667,
+            "height": 375
+          },
+          "stageBox": {
+            "left": 0,
+            "top": 0,
+            "right": 667,
+            "bottom": 375,
+            "width": 667,
+            "height": 375
+          },
+          "logicalViewport": {
+            "width": 667,
+            "height": 375
+          },
+          "safeVars": [
+            "0.00px",
+            "0.00px",
+            "0.00px",
+            "0.00px"
+          ]
+        },
+        "stage": {
+          "layout": "landscape",
+          "rotationDeg": 0,
+          "frameBox": {
+            "left": 0,
+            "top": 0,
+            "right": 667,
+            "bottom": 375,
+            "width": 667,
+            "height": 375
+          },
+          "stageBox": {
+            "left": 0,
+            "top": 0,
+            "right": 667,
+            "bottom": 375,
+            "width": 667,
+            "height": 375
+          },
+          "logicalViewport": {
+            "width": 667,
+            "height": 375
+          },
+          "safeVars": [
+            "0.00px",
+            "0.00px",
+            "0.00px",
+            "0.00px"
+          ]
+        }
+      },
+      "audioAfterEnter": {
+        "playCalls": 1,
+        "paused": false,
+        "muted": false,
+        "cuePressed": "true"
+      },
+      "stageText": {
+        "title": "可可老师的圣诞树",
+        "blessing": "Merry Christmas TO：亲爱的可可老师 · 徐可 ✦ 圣诞快乐呀！ ✦ 愿今夜的星光，都落在可可老师的肩旁； 愿这个冬天，温柔与好运都为你而来。 徐可，愿你眼里有光，心中有暖； 在每一个值得期待的日子里，平安喜乐。 祝眉目舒展，顺问冬安。 2026 · 十二月 Ikson · Christmas 为可可老师 · 徐可点亮",
+        "dockButtons": [
+          "星光：星光漂浮 / 聚拢成树",
+          "烟花：点亮一片薄荷色烟花",
+          "雪橇：鲁道夫拉着雪橇划过树顶",
+          "下雪：切换薄荷色暴风雪",
+          "许愿：写一句愿望，挂成树梢的星",
+          "相册：翻一张回忆，贴在树旁",
+          "贺卡：做一张可以保存的电子贺卡",
+          "设置：画质、粒子、配色与音乐"
+        ],
+        "canvas": {
+          "width": 767,
+          "height": 431
+        },
+        "cueText": "♪BGM 播放中",
+        "beautify": {
+          "pearls": 128,
+          "fringe": 2160,
+          "halo": true,
+          "fringeRatio": 0.12,
+          "haloEnabled": true
+        }
+      },
+      "interactions": {
+        "starOn": "true",
+        "starOff": "false",
+        "fireworkToast": "✦ 点亮一片薄荷色烟花",
+        "sleigh": "雪橇 7.7s",
+        "sleighPressed": null,
+        "snowPressed": "true",
+        "snowToast": "❄ 雪下大了，今夜是薄荷色暴风雪",
+        "wishInput": "平安喜乐，得偿所愿",
+        "wishFloat": "平安喜乐，得偿所愿",
+        "galleryCount": 8,
+        "gallerySelected": "薄荷星河 12 · 24",
+        "galleryDeleteEnabled": true,
+        "cardSaveEnabled": true,
+        "cardPreview": 1,
+        "settings": {
+          "title": "圣诞工坊",
+          "particle": true,
+          "gifts": true,
+          "colors": 5,
+          "volume": true,
+          "quality": [
+            "smooth",
+            "balanced",
+            "high"
+          ],
+          "uploadBgm": true,
+          "hiddenHand": true
+        }
+      },
+      "responses": {
+        "total": 7,
+        "bad": [],
+        "failed": [],
+        "external": []
+      },
+      "consoleErrors": [],
+      "audioRequests": 1
+    },
+    "iphone-12-landscape-844x390": {
+      "viewport": "844x390",
+      "rotated": false,
+      "initialPlayLog": 0,
+      "layouts": {
+        "gate": {
+          "phase": "gate",
+          "innerWidth": 844,
+          "innerHeight": 390,
+          "docScrollWidth": 844,
+          "bodyScrollWidth": 844,
+          "items": {
+            "#enterBtn": {
+              "x": 295.296875,
+              "y": 254.34375,
+              "left": 295.296875,
+              "right": 548.671875,
+              "top": 254.34375,
+              "bottom": 295.34375,
+              "width": 253.375,
+              "height": 41,
+              "visible": true
+            },
+            "#webMusicBtn": {
+              "x": 10,
+              "y": 272,
+              "left": 10,
+              "right": 142.046875,
+              "top": 272,
+              "bottom": 312,
+              "width": 132.046875,
+              "height": 40,
+              "visible": true
+            }
+          }
+        },
+        "intro": {
+          "phase": "intro",
+          "innerWidth": 844,
+          "innerHeight": 390,
+          "docScrollWidth": 844,
+          "bodyScrollWidth": 844,
+          "items": {
+            "#webMusicBtn": {
+              "x": 10,
+              "y": 272,
+              "left": 10,
+              "right": 130.609375,
+              "top": 272,
+              "bottom": 312,
+              "width": 120.609375,
+              "height": 40,
+              "visible": true
+            },
+            "#skipBtn": {
+              "x": 746.1875,
+              "y": 346,
+              "left": 746.1875,
+              "right": 828,
+              "top": 346,
+              "bottom": 376,
+              "width": 81.8125,
+              "height": 30,
+              "visible": true
+            }
+          }
+        },
+        "stage": {
+          "phase": "stage",
+          "innerWidth": 844,
+          "innerHeight": 390,
+          "docScrollWidth": 844,
+          "bodyScrollWidth": 844,
+          "items": {
+            "#dock": {
+              "x": 215,
+              "y": 326.75,
+              "left": 215,
+              "right": 629,
+              "top": 326.75,
+              "bottom": 383,
+              "width": 414,
+              "height": 56.25,
+              "visible": true
+            },
+            "#webMusicBtn": {
+              "x": 10,
+              "y": 272,
+              "left": 10,
+              "right": 130.609375,
+              "top": 272,
+              "bottom": 312,
+              "width": 120.609375,
+              "height": 40,
+              "visible": true
+            },
+            ".brand": {
+              "x": 16,
+              "y": 12.953125,
+              "left": 16,
+              "right": 166.375,
+              "top": 12.953125,
+              "bottom": 39.03125,
+              "width": 150.375,
+              "height": 26.078125,
+              "visible": true
+            },
+            "#qualityBtn": {
+              "x": 648.5,
+              "y": 11,
+              "left": 648.5,
+              "right": 727,
+              "top": 11,
+              "bottom": 41,
+              "width": 78.5,
+              "height": 30,
+              "visible": true
+            },
+            "#musicBtn": {
+              "x": 734,
+              "y": 11,
+              "left": 734,
+              "right": 791,
+              "top": 11,
+              "bottom": 41,
+              "width": 57,
+              "height": 30,
+              "visible": true
+            },
+            "#settingsQuick": {
+              "x": 798,
+              "y": 11,
+              "left": 798,
+              "right": 828,
+              "top": 11,
+              "bottom": 41,
+              "width": 30,
+              "height": 30,
+              "visible": true
+            },
+            "#blessing": {
+              "x": 484.40625,
+              "y": 92.03812408447266,
+              "left": 484.40625,
+              "right": 822,
+              "top": 92.03812408447266,
+              "bottom": 274.02249908447266,
+              "width": 337.59375,
+              "height": 181.984375,
+              "visible": true
+            }
+          }
+        }
+      },
+      "outer": {
+        "gate": {
+          "layout": "landscape",
+          "rotationDeg": 0,
+          "frameBox": {
+            "left": 0,
+            "top": 0,
+            "right": 844,
+            "bottom": 390,
+            "width": 844,
+            "height": 390
+          },
+          "stageBox": {
+            "left": 0,
+            "top": 0,
+            "right": 844,
+            "bottom": 390,
+            "width": 844,
+            "height": 390
+          },
+          "logicalViewport": {
+            "width": 844,
+            "height": 390
+          },
+          "safeVars": [
+            "0.00px",
+            "0.00px",
+            "0.00px",
+            "0.00px"
+          ]
+        },
+        "intro": {
+          "layout": "landscape",
+          "rotationDeg": 0,
+          "frameBox": {
+            "left": 0,
+            "top": 0,
+            "right": 844,
+            "bottom": 390,
+            "width": 844,
+            "height": 390
+          },
+          "stageBox": {
+            "left": 0,
+            "top": 0,
+            "right": 844,
+            "bottom": 390,
+            "width": 844,
+            "height": 390
+          },
+          "logicalViewport": {
+            "width": 844,
+            "height": 390
+          },
+          "safeVars": [
+            "0.00px",
+            "0.00px",
+            "0.00px",
+            "0.00px"
+          ]
+        },
+        "stage": {
+          "layout": "landscape",
+          "rotationDeg": 0,
+          "frameBox": {
+            "left": 0,
+            "top": 0,
+            "right": 844,
+            "bottom": 390,
+            "width": 844,
+            "height": 390
+          },
+          "stageBox": {
+            "left": 0,
+            "top": 0,
+            "right": 844,
+            "bottom": 390,
+            "width": 844,
+            "height": 390
+          },
+          "logicalViewport": {
+            "width": 844,
+            "height": 390
+          },
+          "safeVars": [
+            "0.00px",
+            "0.00px",
+            "0.00px",
+            "0.00px"
+          ]
+        }
+      },
+      "audioByCue": {
+        "paused": false,
+        "muted": false,
+        "volume": 0.65,
+        "loop": true,
+        "src": "http://127.0.0.1:56514/audio/bgm.mp3",
+        "cuePressed": "true",
+        "cueText": "♪BGM 播放中",
+        "cueClass": "playing",
+        "playLog": [
+          {
+            "t": 5083,
+            "src": "http://127.0.0.1:56514/audio/bgm.mp3",
+            "muted": false,
+            "volume": 0.65,
+            "loop": true
+          }
+        ]
+      },
+      "audioPausedBySecondCue": {
+        "paused": true,
+        "cuePressed": "false"
+      },
+      "audioAfterEnter": {
+        "playCalls": 2,
+        "paused": false,
+        "muted": false,
+        "cuePressed": "true"
+      },
+      "stageText": {
+        "title": "可可老师的圣诞树",
+        "blessing": "Merry Christmas TO：亲爱的可可老师 · 徐可 ✦ 圣诞快乐呀！ ✦ 愿今夜的星光，都落在可可老师的肩旁； 愿这个冬天，温柔与好运都为你而来。 徐可，愿你眼里有光，心中有暖； 在每一个值得期待的日子里，平安喜乐。 祝眉目舒展，顺问冬安。 2026 · 十二月 Ikson · Christmas 为可可老师 · 徐可点亮",
+        "dockButtons": [
+          "星光：星光漂浮 / 聚拢成树",
+          "烟花：点亮一片薄荷色烟花",
+          "雪橇：鲁道夫拉着雪橇划过树顶",
+          "下雪：切换薄荷色暴风雪",
+          "许愿：写一句愿望，挂成树梢的星",
+          "相册：翻一张回忆，贴在树旁",
+          "贺卡：做一张可以保存的电子贺卡",
+          "设置：画质、粒子、配色与音乐"
+        ],
+        "canvas": {
+          "width": 844,
+          "height": 390
+        },
+        "cueText": "♪BGM 播放中",
+        "beautify": {
+          "pearls": 72,
+          "fringe": 1008,
+          "halo": true,
+          "fringeRatio": 0.12,
+          "haloEnabled": true
+        }
+      },
+      "interactions": {
+        "starOn": "true",
+        "starOff": "false",
+        "fireworkToast": "✦ 点亮一片薄荷色烟花",
+        "sleigh": "雪橇 7.3s",
+        "sleighPressed": null,
+        "snowPressed": "true",
+        "snowToast": "❄ 雪下大了，今夜是薄荷色暴风雪",
+        "wishInput": "平安喜乐，得偿所愿",
+        "wishFloat": "平安喜乐，得偿所愿",
+        "galleryCount": 8,
+        "gallerySelected": "薄荷星河 12 · 24",
+        "galleryDeleteEnabled": true,
+        "cardSaveEnabled": true,
+        "cardPreview": 1,
+        "settings": {
+          "title": "圣诞工坊",
+          "particle": true,
+          "gifts": true,
+          "colors": 5,
+          "volume": true,
+          "quality": [
+            "smooth",
+            "balanced",
+            "high"
+          ],
+          "uploadBgm": true,
+          "hiddenHand": true
+        }
+      },
+      "responses": {
+        "total": 7,
+        "bad": [],
+        "failed": [],
+        "external": []
+      },
+      "consoleErrors": [],
+      "audioRequests": 1
+    },
+    "iphone-15-promax-landscape-932x430": {
+      "viewport": "932x430",
+      "rotated": false,
+      "initialPlayLog": 0,
+      "layouts": {
+        "gate": {
+          "phase": "gate",
+          "innerWidth": 932,
+          "innerHeight": 430,
+          "docScrollWidth": 932,
+          "bodyScrollWidth": 932,
+          "items": {
+            "#enterBtn": {
+              "x": 339.296875,
+              "y": 277.92303466796875,
+              "left": 339.296875,
+              "right": 592.671875,
+              "top": 277.92303466796875,
+              "bottom": 318.92303466796875,
+              "width": 253.375,
+              "height": 41,
+              "visible": true
+            },
+            "#webMusicBtn": {
+              "x": 10,
+              "y": 306,
+              "left": 10,
+              "right": 142.046875,
+              "top": 306,
+              "bottom": 346,
+              "width": 132.046875,
+              "height": 40,
+              "visible": true
+            }
+          }
+        },
+        "intro": {
+          "phase": "intro",
+          "innerWidth": 932,
+          "innerHeight": 430,
+          "docScrollWidth": 932,
+          "bodyScrollWidth": 932,
+          "items": {
+            "#webMusicBtn": {
+              "x": 10,
+              "y": 306,
+              "left": 10,
+              "right": 130.609375,
+              "top": 306,
+              "bottom": 346,
+              "width": 120.609375,
+              "height": 40,
+              "visible": true
+            },
+            "#skipBtn": {
+              "x": 834.1875,
+              "y": 386,
+              "left": 834.1875,
+              "right": 916,
+              "top": 386,
+              "bottom": 416,
+              "width": 81.8125,
+              "height": 30,
+              "visible": true
+            }
+          }
+        },
+        "stage": {
+          "phase": "stage",
+          "innerWidth": 932,
+          "innerHeight": 430,
+          "docScrollWidth": 932,
+          "bodyScrollWidth": 932,
+          "items": {
+            "#dock": {
+              "x": 259,
+              "y": 366.75,
+              "left": 259,
+              "right": 673,
+              "top": 366.75,
+              "bottom": 423,
+              "width": 414,
+              "height": 56.25,
+              "visible": true
+            },
+            "#webMusicBtn": {
+              "x": 10,
+              "y": 306,
+              "left": 10,
+              "right": 130.609375,
+              "top": 306,
+              "bottom": 346,
+              "width": 120.609375,
+              "height": 40,
+              "visible": true
+            },
+            ".brand": {
+              "x": 16,
+              "y": 12.953125,
+              "left": 16,
+              "right": 166.375,
+              "top": 12.953125,
+              "bottom": 39.03125,
+              "width": 150.375,
+              "height": 26.078125,
+              "visible": true
+            },
+            "#qualityBtn": {
+              "x": 625.40625,
+              "y": 11,
+              "left": 625.40625,
+              "right": 703.90625,
+              "top": 11,
+              "bottom": 41,
+              "width": 78.5,
+              "height": 30,
+              "visible": true
+            },
+            "#musicBtn": {
+              "x": 710.90625,
+              "y": 11,
+              "left": 710.90625,
+              "right": 879,
+              "top": 11,
+              "bottom": 41,
+              "width": 168.09375,
+              "height": 30,
+              "visible": true
+            },
+            "#settingsQuick": {
+              "x": 886,
+              "y": 11,
+              "left": 886,
+              "right": 916,
+              "top": 11,
+              "bottom": 41,
+              "width": 30,
+              "height": 30,
+              "visible": true
+            },
+            "#blessing": {
+              "x": 550,
+              "y": 110.44437408447266,
+              "left": 550,
+              "right": 910,
+              "top": 110.44437408447266,
+              "bottom": 292.42874908447266,
+              "width": 360,
+              "height": 181.984375,
+              "visible": true
+            }
+          }
+        }
+      },
+      "outer": {
+        "gate": {
+          "layout": "landscape",
+          "rotationDeg": 0,
+          "frameBox": {
+            "left": 0,
+            "top": 0,
+            "right": 932,
+            "bottom": 430,
+            "width": 932,
+            "height": 430
+          },
+          "stageBox": {
+            "left": 0,
+            "top": 0,
+            "right": 932,
+            "bottom": 430,
+            "width": 932,
+            "height": 430
+          },
+          "logicalViewport": {
+            "width": 932,
+            "height": 430
+          },
+          "safeVars": [
+            "0.00px",
+            "0.00px",
+            "0.00px",
+            "0.00px"
+          ]
+        },
+        "intro": {
+          "layout": "landscape",
+          "rotationDeg": 0,
+          "frameBox": {
+            "left": 0,
+            "top": 0,
+            "right": 932,
+            "bottom": 430,
+            "width": 932,
+            "height": 430
+          },
+          "stageBox": {
+            "left": 0,
+            "top": 0,
+            "right": 932,
+            "bottom": 430,
+            "width": 932,
+            "height": 430
+          },
+          "logicalViewport": {
+            "width": 932,
+            "height": 430
+          },
+          "safeVars": [
+            "0.00px",
+            "0.00px",
+            "0.00px",
+            "0.00px"
+          ]
+        },
+        "stage": {
+          "layout": "landscape",
+          "rotationDeg": 0,
+          "frameBox": {
+            "left": 0,
+            "top": 0,
+            "right": 932,
+            "bottom": 430,
+            "width": 932,
+            "height": 430
+          },
+          "stageBox": {
+            "left": 0,
+            "top": 0,
+            "right": 932,
+            "bottom": 430,
+            "width": 932,
+            "height": 430
+          },
+          "logicalViewport": {
+            "width": 932,
+            "height": 430
+          },
+          "safeVars": [
+            "0.00px",
+            "0.00px",
+            "0.00px",
+            "0.00px"
+          ]
+        }
+      },
+      "audioAfterEnter": {
+        "playCalls": 1,
+        "paused": false,
+        "muted": false,
+        "cuePressed": "true"
+      },
+      "stageText": {
+        "title": "可可老师的圣诞树",
+        "blessing": "Merry Christmas TO：亲爱的可可老师 · 徐可 ✦ 圣诞快乐呀！ ✦ 愿今夜的星光，都落在可可老师的肩旁； 愿这个冬天，温柔与好运都为你而来。 徐可，愿你眼里有光，心中有暖； 在每一个值得期待的日子里，平安喜乐。 祝眉目舒展，顺问冬安。 2026 · 十二月 Ikson · Christmas 为可可老师 · 徐可点亮",
+        "dockButtons": [
+          "星光：星光漂浮 / 聚拢成树",
+          "烟花：点亮一片薄荷色烟花",
+          "雪橇：鲁道夫拉着雪橇划过树顶",
+          "下雪：切换薄荷色暴风雪",
+          "许愿：写一句愿望，挂成树梢的星",
+          "相册：翻一张回忆，贴在树旁",
+          "贺卡：做一张可以保存的电子贺卡",
+          "设置：画质、粒子、配色与音乐"
+        ],
+        "canvas": {
+          "width": 932,
+          "height": 430
+        },
+        "cueText": "♪BGM 播放中",
+        "beautify": {
+          "pearls": 72,
+          "fringe": 1008,
+          "halo": true,
+          "fringeRatio": 0.12,
+          "haloEnabled": true
+        }
+      },
+      "interactions": {
+        "starOn": "true",
+        "starOff": "false",
+        "fireworkToast": "✦ 点亮一片薄荷色烟花",
+        "sleigh": "雪橇 7.8s",
+        "sleighPressed": null,
+        "snowPressed": "true",
+        "snowToast": "❄ 雪下大了，今夜是薄荷色暴风雪",
+        "wishInput": "平安喜乐，得偿所愿",
+        "wishFloat": "平安喜乐，得偿所愿",
+        "galleryCount": 8,
+        "gallerySelected": "薄荷星河 12 · 24",
+        "galleryDeleteEnabled": true,
+        "cardSaveEnabled": true,
+        "cardPreview": 1,
+        "settings": {
+          "title": "圣诞工坊",
+          "particle": true,
+          "gifts": true,
+          "colors": 5,
+          "volume": true,
+          "quality": [
+            "smooth",
+            "balanced",
+            "high"
+          ],
+          "uploadBgm": true,
+          "hiddenHand": true
+        }
+      },
+      "responses": {
+        "total": 7,
+        "bad": [],
+        "failed": [],
+        "external": []
+      },
+      "consoleErrors": [],
+      "audioRequests": 1
+    },
+    "iphone-12-portrait-390x844": {
+      "viewport": "390x844",
+      "rotated": true,
+      "initialPlayLog": 0,
+      "layouts": {
+        "gate": {
+          "phase": "gate",
+          "innerWidth": 844,
+          "innerHeight": 390,
+          "docScrollWidth": 844,
+          "bodyScrollWidth": 844,
+          "items": {
+            "#enterBtn": {
+              "x": 295.296875,
+              "y": 254.34375,
+              "left": 295.296875,
+              "right": 548.671875,
+              "top": 254.34375,
+              "bottom": 295.34375,
+              "width": 253.375,
+              "height": 41,
+              "visible": true
+            },
+            "#webMusicBtn": {
+              "x": 10,
+              "y": 272,
+              "left": 10,
+              "right": 142.046875,
+              "top": 272,
+              "bottom": 312,
+              "width": 132.046875,
+              "height": 40,
+              "visible": true
+            }
+          }
+        },
+        "intro": {
+          "phase": "intro",
+          "innerWidth": 844,
+          "innerHeight": 390,
+          "docScrollWidth": 844,
+          "bodyScrollWidth": 844,
+          "items": {
+            "#webMusicBtn": {
+              "x": 10,
+              "y": 272,
+              "left": 10,
+              "right": 130.609375,
+              "top": 272,
+              "bottom": 312,
+              "width": 120.609375,
+              "height": 40,
+              "visible": true
+            },
+            "#skipBtn": {
+              "x": 746.1875,
+              "y": 346,
+              "left": 746.1875,
+              "right": 828,
+              "top": 346,
+              "bottom": 376,
+              "width": 81.8125,
+              "height": 30,
+              "visible": true
+            }
+          }
+        },
+        "stage": {
+          "phase": "stage",
+          "innerWidth": 844,
+          "innerHeight": 390,
+          "docScrollWidth": 844,
+          "bodyScrollWidth": 844,
+          "items": {
+            "#dock": {
+              "x": 215,
+              "y": 326.75,
+              "left": 215,
+              "right": 629,
+              "top": 326.75,
+              "bottom": 383,
+              "width": 414,
+              "height": 56.25,
+              "visible": true
+            },
+            "#webMusicBtn": {
+              "x": 10,
+              "y": 272,
+              "left": 10,
+              "right": 130.609375,
+              "top": 272,
+              "bottom": 312,
+              "width": 120.609375,
+              "height": 40,
+              "visible": true
+            },
+            ".brand": {
+              "x": 16,
+              "y": 12.953125,
+              "left": 16,
+              "right": 166.375,
+              "top": 12.953125,
+              "bottom": 39.03125,
+              "width": 150.375,
+              "height": 26.078125,
+              "visible": true
+            },
+            "#qualityBtn": {
+              "x": 648.5,
+              "y": 11,
+              "left": 648.5,
+              "right": 727,
+              "top": 11,
+              "bottom": 41,
+              "width": 78.5,
+              "height": 30,
+              "visible": true
+            },
+            "#musicBtn": {
+              "x": 734,
+              "y": 11,
+              "left": 734,
+              "right": 791,
+              "top": 11,
+              "bottom": 41,
+              "width": 57,
+              "height": 30,
+              "visible": true
+            },
+            "#settingsQuick": {
+              "x": 798,
+              "y": 11,
+              "left": 798,
+              "right": 828,
+              "top": 11,
+              "bottom": 41,
+              "width": 30,
+              "height": 30,
+              "visible": true
+            },
+            "#blessing": {
+              "x": 484.40625,
+              "y": 92.03812408447266,
+              "left": 484.40625,
+              "right": 822,
+              "top": 92.03812408447266,
+              "bottom": 274.02249908447266,
+              "width": 337.59375,
+              "height": 181.984375,
+              "visible": true
+            }
+          }
+        }
+      },
+      "outer": {
+        "gate": {
+          "layout": "rotated",
+          "rotationDeg": 90,
+          "frameBox": {
+            "left": 0,
+            "top": 0,
+            "right": 390,
+            "bottom": 844,
+            "width": 390,
+            "height": 844
+          },
+          "stageBox": {
+            "left": 0,
+            "top": 0,
+            "right": 390,
+            "bottom": 844,
+            "width": 390,
+            "height": 844
+          },
+          "logicalViewport": {
+            "width": 844,
+            "height": 390
+          },
+          "safeVars": [
+            "0.00px",
+            "0.00px",
+            "0.00px",
+            "0.00px"
+          ]
+        },
+        "intro": {
+          "layout": "rotated",
+          "rotationDeg": 90,
+          "frameBox": {
+            "left": 0,
+            "top": 0,
+            "right": 390,
+            "bottom": 844,
+            "width": 390,
+            "height": 844
+          },
+          "stageBox": {
+            "left": 0,
+            "top": 0,
+            "right": 390,
+            "bottom": 844,
+            "width": 390,
+            "height": 844
+          },
+          "logicalViewport": {
+            "width": 844,
+            "height": 390
+          },
+          "safeVars": [
+            "0.00px",
+            "0.00px",
+            "0.00px",
+            "0.00px"
+          ]
+        },
+        "stage": {
+          "layout": "rotated",
+          "rotationDeg": 90,
+          "frameBox": {
+            "left": 0,
+            "top": 0,
+            "right": 390,
+            "bottom": 844,
+            "width": 390,
+            "height": 844
+          },
+          "stageBox": {
+            "left": 0,
+            "top": 0,
+            "right": 390,
+            "bottom": 844,
+            "width": 390,
+            "height": 844
+          },
+          "logicalViewport": {
+            "width": 844,
+            "height": 390
+          },
+          "safeVars": [
+            "0.00px",
+            "0.00px",
+            "0.00px",
+            "0.00px"
+          ]
+        }
+      },
+      "audioAfterEnter": {
+        "playCalls": 1,
+        "paused": false,
+        "muted": false,
+        "cuePressed": "true"
+      },
+      "stageText": {
+        "title": "可可老师的圣诞树",
+        "blessing": "Merry Christmas TO：亲爱的可可老师 · 徐可 ✦ 圣诞快乐呀！ ✦ 愿今夜的星光，都落在可可老师的肩旁； 愿这个冬天，温柔与好运都为你而来。 徐可，愿你眼里有光，心中有暖； 在每一个值得期待的日子里，平安喜乐。 祝眉目舒展，顺问冬安。 2026 · 十二月 Ikson · Christmas 为可可老师 · 徐可点亮",
+        "dockButtons": [
+          "星光：星光漂浮 / 聚拢成树",
+          "烟花：点亮一片薄荷色烟花",
+          "雪橇：鲁道夫拉着雪橇划过树顶",
+          "下雪：切换薄荷色暴风雪",
+          "许愿：写一句愿望，挂成树梢的星",
+          "相册：翻一张回忆，贴在树旁",
+          "贺卡：做一张可以保存的电子贺卡",
+          "设置：画质、粒子、配色与音乐"
+        ],
+        "canvas": {
+          "width": 844,
+          "height": 390
+        },
+        "cueText": "♪BGM 播放中",
+        "beautify": {
+          "pearls": 72,
+          "fringe": 1008,
+          "halo": true,
+          "fringeRatio": 0.12,
+          "haloEnabled": true
+        }
+      },
+      "interactions": {
+        "starOn": "true",
+        "starOff": "false",
+        "fireworkToast": "✦ 点亮一片薄荷色烟花",
+        "sleigh": "雪橇 7.5s",
+        "sleighPressed": null,
+        "snowPressed": "true",
+        "snowToast": "❄ 雪下大了，今夜是薄荷色暴风雪",
+        "wishInput": "平安喜乐，得偿所愿",
+        "wishFloat": "平安喜乐，得偿所愿",
+        "galleryCount": 8,
+        "gallerySelected": "薄荷星河 12 · 24",
+        "galleryDeleteEnabled": true,
+        "cardSaveEnabled": true,
+        "cardPreview": 1,
+        "settings": {
+          "title": "圣诞工坊",
+          "particle": true,
+          "gifts": true,
+          "colors": 5,
+          "volume": true,
+          "quality": [
+            "smooth",
+            "balanced",
+            "high"
+          ],
+          "uploadBgm": true,
+          "hiddenHand": true
+        }
+      },
+      "responses": {
+        "total": 7,
+        "bad": [],
+        "failed": [],
+        "external": []
+      },
+      "consoleErrors": [],
+      "audioRequests": 1
+    }
+  },
+  "errors": [],
+  "staticChecks": {
+    "shell": "index.html -> iframe ./app.html",
+    "app": "app.html (same-origin iframe content)",
+    "relativeScript": "./main.jsbundle",
+    "relativeBgm": "./audio/bgm.mp3",
+    "inlineBgmRemoved": true,
+    "handAssetsRemovedForFastFirstPaint": true,
+    "manifestStartUrl": "./",
+    "icons": [
+      "./apple-touch-icon.png",
+      "./icon-512.png"
+    ]
+  },
+  "finishedAt": "2026-12-26T08:24:45.577Z",
+  "result": "pass"
+}

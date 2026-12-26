@@ -1,0 +1,21 @@
+{
+  "name": "keke-christmas-web",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "送给可可老师（徐可）的薄荷色粒子圣诞树 · 纯 WebGL 祝福网站",
+  "scripts": {
+    "build": "node tools/build-scene.mjs",
+    "build:web": "node tools/build-web.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "test:web": "node tools/web-test.mjs",
+    "test:web:live": "node tools/web-live-test.mjs",
+    "serve": "node tools/serve.mjs"
+  },
+  "devDependencies": {
+    "@mediapipe/tasks-vision": "^0.10.21",
+    "esbuild": "^0.28.2",
+    "playwright-core": "^1.66.0",
+    "three": "0.160.0"
+  }
+}

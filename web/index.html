@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#020b09">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="可可老师的圣诞树">
+  <title>可可老师的圣诞树 · Merry Christmas</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png">
+  <link rel="icon" type="image/png" href="./apple-touch-icon.png">
+  <style>
+    html, body {
+      margin: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #020b09;
+      overscroll-behavior: none;
+      -webkit-text-size-adjust: 100%;
+    }
+    body {
+      position: fixed;
+      inset: 0;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+    }
+    #xmasStage {
+      position: fixed;
+      left: 50%;
+      top: 50%;
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+      background: #020b09;
+      transform-origin: 50% 50%;
+      transform: translate(-50%, -50%);
+      will-change: transform;
+    }
+    body[data-layout="rotated"] #xmasStage {
+      transform: translate(-50%, -50%) rotate(90deg);
+    }
+    #xmasFrame {
+      display: block;
+      width: 100%;
+      height: 100%;
+      border: 0;
+      background: #020b09;
+    }
+  </style>
+</head>
+<body data-layout="landscape">
+  <div id="xmasStage" aria-label="可可老师的圣诞树 · 默认横版舞台">
+    <iframe id="xmasFrame" title="可可老师的圣诞树 · 横版互动场景" allow="autoplay; fullscreen" allowfullscreen scrolling="no"></iframe>
+  </div>
+  <script>
+    (function () {
+      var stage = document.getElementById('xmasStage');
+      var frame = document.getElementById('xmasFrame');
+      var body = document.body;
+      var started = false;
+      var ticking = false;
+
+      // 探针读取真实安全区像素；inner app 的 env() 在同源 iframe 里不可靠，所以由外层转发。
+      var probe = document.createElement('div');
+      probe.setAttribute('aria-hidden', 'true');
+      probe.style.cssText = [
+        'position:fixed', 'left:-9999px', 'top:-9999px', 'width:0', 'height:0',
+        'visibility:hidden', 'pointer-events:none',
+        'padding-top:env(safe-area-inset-top,0px)',
+        'padding-right:env(safe-area-inset-right,0px)',
+        'padding-bottom:env(safe-area-inset-bottom,0px)',
+        'padding-left:env(safe-area-inset-left,0px)'
+      ].join(';');
+      document.body.appendChild(probe);
+
+      function readSafe() {
+        var cs = getComputedStyle(probe);
+        return {
+          top: parseFloat(cs.paddingTop) || 0,
+          right: parseFloat(cs.paddingRight) || 0,
+          bottom: parseFloat(cs.paddingBottom) || 0,
+          left: parseFloat(cs.paddingLeft) || 0
+        };
+      }
+
+      function applyLayout() {
+        ticking = false;
+        var vv = window.visualViewport;
+        var vw = Math.max(1, Math.round((vv && vv.width) || window.innerWidth || document.documentElement.clientWidth));
+        var vh = Math.max(1, Math.round((vv && vv.height) || window.innerHeight || document.documentElement.clientHeight));
+        var rotated = vh > vw;
+        var stageW = rotated ? vh : vw;
+        var stageH = rotated ? vw : vh;
+        var outerSafe = readSafe();
+        // 顺时针 90° 时：逻辑左=物理上，逻辑上=物理右，逻辑右=物理下，逻辑下=物理左。
+        var safe = rotated
+          ? { top: outerSafe.right, right: outerSafe.bottom, bottom: outerSafe.left, left: outerSafe.top }
+          : outerSafe;
+        stage.style.width = stageW + 'px';
+        stage.style.height = stageH + 'px';
+        body.dataset.layout = rotated ? 'rotated' : 'landscape';
+        document.documentElement.dataset.layout = body.dataset.layout;
+
+        if (!started) {
+          var q = new URLSearchParams({
+            embed: '1',
+            sa_top: safe.top.toFixed(2),
+            sa_right: safe.right.toFixed(2),
+            sa_bottom: safe.bottom.toFixed(2),
+            sa_left: safe.left.toFixed(2)
+          });
+          frame.src = './app.html?' + q.toString();
+          started = true;
+        } else if (frame.contentWindow) {
+          var target = location.origin && location.origin !== 'null' ? location.origin : '*';
+          frame.contentWindow.postMessage({ type: 'xmas-safe', safe: safe }, target);
+        }
+        frame.dataset.stage = stageW + 'x' + stageH;
+        frame.dataset.rotation = rotated ? '90' : '0';
+      }
+
+      function schedule() {
+        if (ticking) return;
+        ticking = true;
+        requestAnimationFrame(applyLayout);
+      }
+
+      window.addEventListener('resize', schedule);
+      window.addEventListener('orientationchange', function () {
+        schedule();
+        window.setTimeout(schedule, 180);
+        window.setTimeout(schedule, 450);
+      });
+      if (window.visualViewport) {
+        window.visualViewport.addEventListener('resize', schedule);
+        window.visualViewport.addEventListener('scroll', schedule);
+      }
+      frame.addEventListener('load', function () {
+        if (frame.contentWindow) {
+          var outerSafe = readSafe();
+          var rotated = body.dataset.layout === 'rotated';
+          var safe = rotated
+            ? { top: outerSafe.right, right: outerSafe.bottom, bottom: outerSafe.left, left: outerSafe.top }
+            : outerSafe;
+          var target = location.origin && location.origin !== 'null' ? location.origin : '*';
+          frame.contentWindow.postMessage({ type: 'xmas-safe', safe: safe }, target);
+        }
+      });
+      applyLayout();
+    })();
+  </script>
+</body>
+</html>

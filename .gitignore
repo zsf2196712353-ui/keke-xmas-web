@@ -1,0 +1,12 @@
+node_modules/
+.tmp/
+.chrome-profile*/
+shots/
+*.log
+.DS_Store
+
+# 由 tools/build-scene.mjs 生成；GitHub Pages 工作流会从源码重建
+app/assets/scene/js/
+app/assets/scene/index.html
+app/assets/scene/offline.html
+app/assets/scene/build-info.json
